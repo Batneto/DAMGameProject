@@ -567,7 +567,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1004450091}
   - component: {fileID: 1004450090}
-  - component: {fileID: 1004450092}
   m_Layer: 0
   m_Name: NavegacionSala
   m_TagString: Untagged
@@ -587,6 +586,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc876c017ea2ee4b8417076ebfbffd2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CambiarPared
+  guardarPlano: {fileID: 11400000, guid: 62c7f709064f47342973adb4222e38b7, type: 2}
+  planoEnfrente: 
   contenedorFondo: {fileID: 1234566722}
 --- !u!4 &1004450091
 Transform:
@@ -603,19 +604,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1004450092
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1004450089}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d5faa957abbb6854c8266b1f91786952, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SCR_GEN_ClickPuerta
-  sigEscena: SCN_SHA
 --- !u!1 &1089608408
 GameObject:
   m_ObjectHideFlags: 0
@@ -1312,6 +1300,7 @@ GameObject:
   - component: {fileID: 2140967500}
   - component: {fileID: 2140967499}
   - component: {fileID: 2140967498}
+  - component: {fileID: 2140967501}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -1382,7 +1371,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1004450092}
+      - m_Target: {fileID: 2140967501}
         m_TargetAssemblyTypeName: SCR_GEN_ClickPuerta, Assembly-CSharp
         m_MethodName: clickPuerta
         m_Mode: 1
@@ -1432,6 +1421,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2140967496}
   m_CullTransparentMesh: 0
+--- !u!114 &2140967501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2140967496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5faa957abbb6854c8266b1f91786952, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SCR_GEN_ClickPuerta
+  sigEscena: SCN_SHA
+  guardarPlano: {fileID: 11400000, guid: 62c7f709064f47342973adb4222e38b7, type: 2}
+  idPlano: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

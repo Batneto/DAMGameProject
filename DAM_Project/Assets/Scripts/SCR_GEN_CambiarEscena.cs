@@ -3,28 +3,49 @@ using UnityEngine.UI;
 
 public class SCR_GEN_CambiarEscena : MonoBehaviour
 {
-    [SerializeField] private RectTransform contenedorFondo;
-   // [SerializeField] private float anchoPantalla = 1920f;
+
+    [SerializeField] private SCR_GEN_UltimaUbicacion guardarPlano;
 
     private int numPlanos => contenedorFondo.childCount;
+    [SerializeField] private int[] planoEnfrente;
+
+    [SerializeField] private RectTransform contenedorFondo;
+  
 
     private int indiceActual = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        Debug.Log("CambiarPared arrancado, numPlanos = " + numPlanos);
-
-        if (numPlanos > 0)           //Checkea que haya paredes y empieza en la posición 0 del array
+        if (guardarPlano == null)
         {
-            MoverCamaraAPared(0);
+            Debug.LogError("No se ha asigando el asset PlanoAnterior");
+            return;
+        }
+
+        int planoAnterior = guardarPlano.PlanoAnterior; //Lee el id del plano que se ha guardado
+        guardarPlano.PlanoAnterior = -1;
+
+        Debug.Log("CambiarPared arrancado, numPlanos = " + numPlanos + ", plano anterior = "+ planoAnterior);
+        
+        if (numPlanos > 0)
+        {
+            if (planoAnterior >= 0 && planoAnterior < planoEnfrente.Length)
+            {
+                indiceActual = planoEnfrente[planoAnterior];
+                MoverCamaraAPared(indiceActual);
+            }
+            else
+            {
+                indiceActual = 0;
+                MoverCamaraAPared(0);
+            }
         }
         else
         {
             Debug.LogError("No hay puntos de cámara asignados en el Inspector/mete los gameObjects en Puntos Camara Pared");
         }
     }
-
 
     public void Derecha()
     {

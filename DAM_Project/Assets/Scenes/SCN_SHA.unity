@@ -265,6 +265,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SCR_GEN_ClickPuerta
   sigEscena: SCN_S00
+  guardarPlano: {fileID: 11400000, guid: 62c7f709064f47342973adb4222e38b7, type: 2}
+  idPlano: 3
 --- !u!1 &680171401
 GameObject:
   m_ObjectHideFlags: 0
@@ -490,6 +492,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SCR_GEN_ClickPuerta
   sigEscena: SCN_S90
+  guardarPlano: {fileID: 11400000, guid: 62c7f709064f47342973adb4222e38b7, type: 2}
+  idPlano: 2
 --- !u!1 &732968176
 GameObject:
   m_ObjectHideFlags: 0
@@ -749,6 +753,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc876c017ea2ee4b8417076ebfbffd2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CambiarPared
+  guardarPlano: {fileID: 11400000, guid: 62c7f709064f47342973adb4222e38b7, type: 2}
+  planoEnfrente: 02000000030000000000000001000000
   contenedorFondo: {fileID: 1234566722}
 --- !u!4 &1004450091
 Transform:
@@ -911,6 +917,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SCR_GEN_ClickPuerta
   sigEscena: SCN_SWC
+  guardarPlano: {fileID: 11400000, guid: 62c7f709064f47342973adb4222e38b7, type: 2}
+  idPlano: 4
 --- !u!1 &1101544519
 GameObject:
   m_ObjectHideFlags: 0
@@ -1371,6 +1379,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SCR_GEN_ClickPuerta
   sigEscena: SCN_SOF
+  guardarPlano: {fileID: 11400000, guid: 62c7f709064f47342973adb4222e38b7, type: 2}
+  idPlano: 4
 --- !u!1 &1460952139
 GameObject:
   m_ObjectHideFlags: 0
@@ -1649,6 +1659,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SCR_GEN_ClickPuerta
   sigEscena: SCN_S80
+  guardarPlano: {fileID: 11400000, guid: 62c7f709064f47342973adb4222e38b7, type: 2}
+  idPlano: 1
 --- !u!1 &1754792126
 GameObject:
   m_ObjectHideFlags: 0
