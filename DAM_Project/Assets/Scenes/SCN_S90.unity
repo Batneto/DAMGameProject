@@ -378,6 +378,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc876c017ea2ee4b8417076ebfbffd2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CambiarPared
+  guardarPlano: {fileID: 11400000, guid: 62c7f709064f47342973adb4222e38b7, type: 2}
+  planoEnfrente: 
   contenedorFondo: {fileID: 1234566722}
 --- !u!4 &1004450091
 Transform:
@@ -523,6 +525,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SCR_GEN_ClickPuerta
   sigEscena: SCN_SHA
+  guardarPlano: {fileID: 11400000, guid: 62c7f709064f47342973adb4222e38b7, type: 2}
+  idPlano: 0
 --- !u!114 &1277139991
 MonoBehaviour:
   m_ObjectHideFlags: 0
