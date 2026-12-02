@@ -594,8 +594,9 @@ GameObject:
   - component: {fileID: 211094516}
   - component: {fileID: 211094515}
   - component: {fileID: 211094514}
+  - component: {fileID: 211094518}
   m_Layer: 0
-  m_Name: Palanca1
+  m_Name: PalancaA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -742,12 +743,25 @@ Transform:
   m_GameObject: {fileID: 211094513}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.5, y: 1.47, z: 0}
-  m_LocalScale: {x: 0.6056, y: 0.6056, z: 1}
+  m_LocalPosition: {x: -5.5083, y: 1.4617, z: 0}
+  m_LocalScale: {x: 0.38906592, y: 0.489017, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &211094518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 211094513}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc465c575ef9b1846b839067281b7318, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SCR_MG90_DetectorPalanca
+  letra: A
 --- !u!1 &269621890
 GameObject:
   m_ObjectHideFlags: 0
@@ -2629,6 +2643,55 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!1 &681558131
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 681558132}
+  - component: {fileID: 681558133}
+  m_Layer: 0
+  m_Name: SCR_MG90_GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &681558132
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 681558131}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.53736, y: -0.84046, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &681558133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 681558131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab430434f9591e489206e9c52c11482, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SCR_MG90_GameManager
+  RioA_0: {fileID: 702163319}
+  RioA_1: {fileID: 24893586}
+  RioB_0: {fileID: 1652875621}
+  RioB_1: {fileID: 533949108}
+  RioCompleto: {fileID: 543098920}
 --- !u!1 &691259702
 GameObject:
   m_ObjectHideFlags: 0
@@ -6196,7 +6259,7 @@ GameObject:
   - component: {fileID: 1509186245}
   m_Layer: 0
   m_Name: SPRIMG_MG90_Jugador
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6248,7 +6311,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 2
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: -9095717837082945937, guid: 207ee8102dd4143d288186ef0be518ee, type: 3}
   m_Color: {r: 0.60907036, g: 0.6415094, b: 0.17853329, a: 1}
@@ -6269,7 +6332,7 @@ Transform:
   m_GameObject: {fileID: 1509186239}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.6163, y: -2.556, z: 0}
+  m_LocalPosition: {x: -5.6, y: -2.45, z: 0}
   m_LocalScale: {x: 0.40699917, y: 0.37380093, z: 0.5398}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6288,11 +6351,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SCR_MG90_MovJugador
   moveSpeed: 5
-  palanca1: {fileID: 211094513}
-  aguas:
-  - {fileID: 1858262241}
-  - {fileID: 269621890}
-  - {fileID: 902845115}
 --- !u!114 &1509186243
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9739,6 +9797,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1257464239}
+  - {fileID: 681558132}
   - {fileID: 1509186241}
   - {fileID: 1152730810}
   - {fileID: 1898488217}
