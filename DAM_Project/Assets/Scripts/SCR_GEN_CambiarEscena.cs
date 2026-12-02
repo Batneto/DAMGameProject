@@ -14,7 +14,6 @@ public class SCR_GEN_CambiarEscena : MonoBehaviour
 
     private int indiceActual = 0;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         if (guardarPlano == null)
@@ -24,15 +23,16 @@ public class SCR_GEN_CambiarEscena : MonoBehaviour
         }
 
         int planoAnterior = guardarPlano.PlanoAnterior; //Lee el id del plano que se ha guardado
-        guardarPlano.PlanoAnterior = -1;
-
-        Debug.Log("CambiarPared arrancado, numPlanos = " + numPlanos + ", plano anterior = "+ planoAnterior);
+        
+        Debug.Log("CambiarPared arrancado, numPlanos = " + numPlanos);
         
         if (numPlanos > 0)
         {
-            if (planoAnterior >= 0 && planoAnterior < planoEnfrente.Length)
+            
+            if (planoAnterior >= 0)
             {
                 indiceActual = planoEnfrente[planoAnterior];
+                Debug.Log("Plano anterior = " + planoAnterior);
                 MoverCamaraAPared(indiceActual);
             }
             else
@@ -43,8 +43,10 @@ public class SCR_GEN_CambiarEscena : MonoBehaviour
         }
         else
         {
-            Debug.LogError("No hay puntos de cámara asignados en el Inspector/mete los gameObjects en Puntos Camara Pared");
+            Debug.LogError("No hay puntos de cámara asignados");
         }
+
+        guardarPlano.PlanoAnterior = -1;
     }
 
     public void Derecha()
