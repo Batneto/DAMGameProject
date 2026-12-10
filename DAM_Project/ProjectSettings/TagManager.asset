@@ -9,6 +9,7 @@ TagManager:
   - MuroInvisible
   - palanca
   - agua1
+  - piedra
   layers:
   - Default
   - TransparentFX
