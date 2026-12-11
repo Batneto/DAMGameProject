@@ -10,6 +10,8 @@ TagManager:
   - palanca
   - agua1
   - piedra
+  - Porton
+  - Pared
   layers:
   - Default
   - TransparentFX
