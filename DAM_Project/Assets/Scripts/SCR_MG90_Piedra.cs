@@ -43,7 +43,7 @@ public class SCR_MG90_Piedra : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Porton"))
         {
-            if (velocidadImpacto >= velocidadParaRomper)
+            if (velocidadImpacto >= velocidadRomper)
                 collision.gameObject.GetComponent<SCR_MG90_Porton>()?.Romper();
             else
             {

@@ -2,6 +2,14 @@ using UnityEngine;
 
 public class SCR_MG90_Monolito : MonoBehaviour
 {
+
+    [Header("Piedra afectada")]
+    [SerializeField] private SCR_MG90_Piedra piedra;
+
+    [Header("Direcciones")]
+    [SerializeField] private Vector2 direccionAbajo = Vector2.down;
+    [SerializeField] private Vector2 direccionArriba = Vector2.up;
+
     [Header("Sprites")]
     [SerializeField] private Sprite sprite0; //sprite monolito apagado
     [SerializeField] private Sprite sprite1; //sprite monolito activado
@@ -23,11 +31,13 @@ public class SCR_MG90_Monolito : MonoBehaviour
             {
                 sr.sprite = sprite1;  //lo activa
                 estadoMonolito0 = false;
+                piedra.CambiarSentido(direccionAbajo);  //mueve la piedra abajo
             }
             else
             {
                 sr.sprite = sprite0; //lo apaga
                 estadoMonolito0 = true;
+                piedra.CambiarSentido(direccionArriba);  //mueve la piedra arriba
             }
         }
     }
