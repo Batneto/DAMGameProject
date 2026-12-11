@@ -7,6 +7,7 @@ public class CambiarParedSinBucle : MonoBehaviour
     [SerializeField] private GameObject flechaDer;
 
     private int indiceActual = 0;
+    public int IndiceActual => indiceActual;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

@@ -30,6 +30,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Oficina.unity
     guid: 9fc92378c7c20c74b9e9b177b14a1250
   - enabled: 1
+    path: Assets/Scenes/SCN_Menu.unity
+    guid: 776b7c2b80906c84481310eb8e87c1ba
+  - enabled: 1
     path: Assets/Scenes/SCN_SWC.unity
     guid: 4109c9758ff65cf4288fd8ada796099e
   - enabled: 1

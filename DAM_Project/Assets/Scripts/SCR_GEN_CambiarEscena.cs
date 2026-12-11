@@ -13,6 +13,7 @@ public class SCR_GEN_CambiarEscena : MonoBehaviour
   
 
     private int indiceActual = 0;
+    public int IndiceActual => indiceActual;
 
     void Start()
     {
@@ -76,6 +77,20 @@ public class SCR_GEN_CambiarEscena : MonoBehaviour
 
         Debug.Log("Indice: " + indiceActual);
     }
+
+    public void CargarPerspectiva(int indice)
+{
+    if (indice < 0 || indice >= numPlanos)
+    {
+        Debug.LogError("El índice de cámara guardado no es válido.");
+        return;
+    }
+
+    indiceActual = indice;
+    MoverCamaraAPared(indiceActual);
+
+    Debug.Log("Perspectiva recuperada: " + indiceActual);
+}
 
     private void MoverCamaraAPared(int indice)
     {
