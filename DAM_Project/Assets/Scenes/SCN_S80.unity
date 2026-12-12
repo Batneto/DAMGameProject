@@ -1336,7 +1336,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51636ef9332433a4f83e7c7842764d7f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SCR_GEN_RecompensaVideojuego
-  idObjeto: 
+  idObjeto: llaves
+  imagenObjeto: {fileID: 317529234716755673, guid: 23aface8568d27146b9a4c8fbfa5e358, type: 3}
 --- !u!1 &1865926431
 GameObject:
   m_ObjectHideFlags: 0

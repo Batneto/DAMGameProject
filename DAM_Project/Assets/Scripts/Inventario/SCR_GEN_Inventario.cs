@@ -17,8 +17,10 @@ public class SCR_GEN_Inventario : MonoBehaviour
 
     private List<string> objetos = new List<string>();
 
-   private void Awake()
+private void Awake()
 {
+    Debug.Log("INVENTARIO: Awake ejecutado");
+
     if (Instance == null)
     {
         Instance = this;
@@ -54,32 +56,52 @@ public class SCR_GEN_Inventario : MonoBehaviour
     return new List<string>(objetos);
 }
 
+
 public void CargarObjetos(List<string> objetosGuardados)
 {
-    objetos.Clear();
+    Debug.Log("INVENTARIO: Iniciando recuperación.");
 
+    objetos.Clear();
     imagenObjeto1.gameObject.SetActive(false);
 
     if (objetosGuardados == null)
     {
+        Debug.LogError("INVENTARIO: La lista guardada es NULL.");
         return;
     }
 
+    Debug.Log("INVENTARIO: Objetos recibidos: " + objetosGuardados.Count);
+    Debug.Log("INVENTARIO: Elementos configurados en Imagenes Objetos: " + imagenesObjetos.Count);
+
     foreach (string id in objetosGuardados)
     {
+        Debug.Log("INVENTARIO: Buscando objeto: " + id);
+
         objetos.Add(id);
+
+        bool encontrado = false;
 
         foreach (ObjetoVisual objeto in imagenesObjetos)
         {
+            Debug.Log("INVENTARIO: Comparando con ID: " + objeto.idObjeto);
+
             if (objeto.idObjeto == id)
             {
                 imagenObjeto1.sprite = objeto.imagen;
                 imagenObjeto1.gameObject.SetActive(true);
+
+                Debug.Log("INVENTARIO: Imagen recuperada correctamente: " + id);
+                encontrado = true;
                 break;
             }
         }
+
+        if (!encontrado)
+        {
+            Debug.LogError("INVENTARIO: No se encontró la imagen para: " + id);
+        }
     }
-}   
+}
 
 
 }
