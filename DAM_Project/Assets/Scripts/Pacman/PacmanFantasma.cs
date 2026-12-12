@@ -124,7 +124,7 @@ public class PacmanFantasma : MonoBehaviour
     {
         Vector2[] dirs = { Vector2.right, Vector2.up, Vector2.left, Vector2.down };
         Vector3 jp = juego.jugador.transform.position;
-        bool persigue = Vector3.Distance(jp, transform.position)    
+        bool persigue = Vector3.Distance(jp, transform.position) < rango;
 
         Vector2[] libres = new Vector2[4];
         int cuantas = 0;

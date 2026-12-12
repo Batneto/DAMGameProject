@@ -48,6 +48,7 @@ public class GameManager : MonoBehaviour
                 if (canvasInventario != null)
                 {
                     canvasInventario.SetActive(escena.name != "SCN_Menu");
+                    canvasInventario.SetActive(escena.name != "SCN_MG80");
                 }
             }
 
