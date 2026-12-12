@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance;
 
     public GameObject canvasPausa;
+    public GameObject canvasInventario;
 
     private bool estaPausado = false;
 
@@ -31,6 +32,25 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private void Start()
+            {
+                SceneManager.sceneLoaded += ControlarInventario;
+                ControlarInventario(SceneManager.GetActiveScene(), LoadSceneMode.Single);
+            }
+
+            private void OnDestroy()
+            {
+                SceneManager.sceneLoaded -= ControlarInventario;
+            }
+
+            private void ControlarInventario(Scene escena, LoadSceneMode modo)
+            {
+                if (canvasInventario != null)
+                {
+                    canvasInventario.SetActive(escena.name != "SCN_Menu");
+                }
+            }
+
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape))
@@ -48,88 +68,86 @@ public class GameManager : MonoBehaviour
         Time.timeScale = estaPausado ? 0 : 1;
     }
 
-public void GuardarPartida()
-{
-    SCR_GEN_CambiarEscena navegador =
-        FindFirstObjectByType<SCR_GEN_CambiarEscena>();
-
-    if (navegador == null)
+    public void GuardarPartida()
     {
-        Debug.LogError("No se ha encontrado SCR_GEN_CambiarEscena.");
-        return;
+        SCR_GEN_CambiarEscena navegador =
+            FindFirstObjectByType<SCR_GEN_CambiarEscena>();
+
+        if (navegador == null)
+        {
+            Debug.LogError("No se ha encontrado SCR_GEN_CambiarEscena.");
+            return;
+        }
+
+        SCR_GEN_Inventario inventario = SCR_GEN_Inventario.Instance;
+
+        if (inventario == null)
+        {
+            Debug.LogError("La instancia del inventario es NULL.");
+            return;
+        }
+
+        DatosPartida datos = new DatosPartida();
+
+        datos.escena = SceneManager.GetActiveScene().name;
+        datos.indiceCamara = navegador.IndiceActual;
+        datos.objetos = inventario.ObtenerObjetos();
+
+        Debug.Log("Objetos guardados: " + datos.objetos.Count);
+
+        foreach (string objeto in datos.objetos)
+        {
+            Debug.Log("Objeto guardado: " + objeto);
+        }
+
+        SCR_GEN_SistemaGuardado.Guardar(1, datos);
     }
 
-    SCR_GEN_Inventario inventario = SCR_GEN_Inventario.Instance;
-
-    if (inventario == null)
+    public void ContinuarPartida()
     {
-        Debug.LogError("La instancia del inventario es NULL.");
-        return;
+        DatosPartida datos = SCR_GEN_SistemaGuardado.Cargar(1);
+
+        if (datos == null)
+        {
+            Debug.Log("No hay ninguna partida guardada.");
+            return;
+        }
+
+        Time.timeScale = 1;
+
+        StartCoroutine(CargarPartida(datos));
     }
 
-    DatosPartida datos = new DatosPartida();
-
-    datos.escena = SceneManager.GetActiveScene().name;
-    datos.indiceCamara = navegador.IndiceActual;
-    datos.objetos = inventario.ObtenerObjetos();
-
-    Debug.Log("Objetos guardados: " + datos.objetos.Count);
-
-    foreach (string objeto in datos.objetos)
+    private IEnumerator CargarPartida(DatosPartida datos)
     {
-        Debug.Log("Objeto guardado: " + objeto);
+        SceneManager.LoadScene(datos.escena);
+
+        yield return null;
+
+        SCR_GEN_CambiarEscena navegador =
+            FindFirstObjectByType<SCR_GEN_CambiarEscena>();
+
+        if (navegador != null)
+        {
+            navegador.CargarPerspectiva(datos.indiceCamara);
+        }
+        else
+        {
+            Debug.LogError("No se ha encontrado SCR_GEN_CambiarEscena.");
+        }
+
+        SCR_GEN_Inventario inventario =
+            FindFirstObjectByType<SCR_GEN_Inventario>();
+
+        if (inventario != null)
+        {
+            inventario.CargarObjetos(datos.objetos);
+        }
     }
 
-    SCR_GEN_SistemaGuardado.Guardar(1, datos);
-}
-public void ContinuarPartida()
-{
-    DatosPartida datos = SCR_GEN_SistemaGuardado.Cargar(1);
-
-    if (datos == null)
+    public void NuevaPartida()
     {
-        Debug.Log("No hay ninguna partida guardada.");
-        return;
+        Time.timeScale = 1;
+        SceneManager.LoadScene("SCN_SHA");
     }
-
-    Time.timeScale = 1;
-
-    StartCoroutine(CargarPartida(datos));
-}
-
-private IEnumerator CargarPartida(DatosPartida datos)
-{
-    SceneManager.LoadScene(datos.escena);
-
-    yield return null;
-
-    SCR_GEN_CambiarEscena navegador =
-        FindFirstObjectByType<SCR_GEN_CambiarEscena>();
-
-    if (navegador != null)
-    {
-        navegador.CargarPerspectiva(datos.indiceCamara);
-    }
-    else
-    {
-        Debug.LogError("No se ha encontrado SCR_GEN_CambiarEscena.");
-    }
-
-    SCR_GEN_Inventario inventario =
-        FindFirstObjectByType<SCR_GEN_Inventario>();
-
-    if (inventario != null)
-    {
-        inventario.CargarObjetos(datos.objetos);
-    }
-}
-
-public void NuevaPartida()
-{
-    Time.timeScale = 1;
-    SceneManager.LoadScene("SCN_SHA");
-}
-
-
-
 }

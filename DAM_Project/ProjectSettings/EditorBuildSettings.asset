@@ -42,6 +42,9 @@ EditorBuildSettings:
     path: Assets/Scenes/SCN_S80.unity
     guid: c6bc80e3209a5f84f835d66ab4ca0331
   - enabled: 1
+    path: Assets/Scenes/SCN_MG80.unity
+    guid: ecb3155c65035d9dd3d7c8613485e89a
+  - enabled: 1
     path: Assets/Scenes/SCN_S90.unity
     guid: 4af483c0c88292743add5d8c34cddbd4
   - enabled: 1
