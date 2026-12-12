@@ -5,6 +5,14 @@ TagManager:
   serializedVersion: 3
   tags:
   - Puerta
+  - Suelo
+  - agua
+  - MuroInvisible
+  - palanca
+  - agua1
+  - piedra
+  - Porton
+  - Pared
   layers:
   - Default
   - TransparentFX

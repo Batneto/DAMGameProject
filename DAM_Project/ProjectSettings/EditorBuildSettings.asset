@@ -6,12 +6,6 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 0
-    path: Assets/Scenes/Escenario Pruebas/Habitacion1.unity
-    guid: e962925d0bb00b84bb97798f81212d5b
-  - enabled: 0
-    path: Assets/Scenes/Escenario Pruebas/Habitacion2.unity
-    guid: 7adf6526f3b439e439aee9f309ff18f7
-  - enabled: 0
     path: "Assets/Scenes/Ba\xF1o.unity"
     guid: 867ab8925a9060946b9f40605ef4b466
   - enabled: 0
