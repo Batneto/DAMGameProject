@@ -511,7 +511,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CambiarPared
   guardarPlano: {fileID: 11400000, guid: 62c7f709064f47342973adb4222e38b7, type: 2}
-  planoEnfrente: 000000000000000001000000
+  planoEnfrente: 0100000001000000
   contenedorFondo: {fileID: 1234566722}
 --- !u!4 &1004450091
 Transform:
@@ -567,7 +567,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -651,8 +651,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -675,7 +675,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SCR_GEN_ClickPuerta
   sigEscena: SCN_SWC2
   guardarPlano: {fileID: 11400000, guid: 62c7f709064f47342973adb4222e38b7, type: 2}
-  guardar: 0
+  guardar: 1
   idPlano: 0
 --- !u!1 &1101544519
 GameObject:
