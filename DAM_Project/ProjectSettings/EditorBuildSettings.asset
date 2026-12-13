@@ -50,6 +50,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SCN_SFIN.unity
     guid: 3b7e565e706b5804dbf25345c42201cf
+  - enabled: 1
+    path: Assets/Scenes/PuzzlePiezasDeslizante.unity
+    guid: 6ef932558baa47247b4da957f5e84b48
+  - enabled: 1
+    path: Assets/Scenes/SCN_MG90.unity
+    guid: 04a74a9c019e26744ae92a71c4259fd3
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
