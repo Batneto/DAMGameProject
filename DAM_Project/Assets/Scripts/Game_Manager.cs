@@ -43,14 +43,19 @@ public class GameManager : MonoBehaviour
                 SceneManager.sceneLoaded -= ControlarInventario;
             }
 
-            private void ControlarInventario(Scene escena, LoadSceneMode modo)
-            {
-                if (canvasInventario != null)
-                {
-                    canvasInventario.SetActive(escena.name != "SCN_Menu");
-                    canvasInventario.SetActive(escena.name != "SCN_MG80");
-                }
-            }
+    private void ControlarInventario(Scene escena, LoadSceneMode modo)
+    {
+        if (canvasInventario != null)
+        {
+            canvasInventario.SetActive(
+                escena.name != "SCN_Menu" &&
+                escena.name != "SCN_MG80" &&
+                escena.name != "SCN_MG90" &&
+                escena.name != "PuzzlePiezasDeslizante" &&
+                !estaPausado
+            );
+        }
+    }
 
     private void Update()
     {
@@ -67,6 +72,8 @@ public class GameManager : MonoBehaviour
         canvasPausa.SetActive(estaPausado);
 
         Time.timeScale = estaPausado ? 0 : 1;
+
+        ControlarInventario(SceneManager.GetActiveScene(), LoadSceneMode.Single);
     }
 
     public void GuardarPartida()
@@ -149,6 +156,14 @@ public class GameManager : MonoBehaviour
     public void NuevaPartida()
     {
         Time.timeScale = 1;
+
+        if (SCR_GEN_Inventario.Instance != null)
+        {
+            SCR_GEN_Inventario.Instance.CargarObjetos(
+                new System.Collections.Generic.List<string>()
+            );
+        }
+
         SceneManager.LoadScene("SCN_SHA");
     }
 }
