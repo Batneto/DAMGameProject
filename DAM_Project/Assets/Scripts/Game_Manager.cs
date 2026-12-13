@@ -1,4 +1,4 @@
-
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
@@ -11,6 +11,9 @@ public class GameManager : MonoBehaviour
     public GameObject canvasInventario;
 
     private bool estaPausado = false;
+
+    private List<string> minijuegosCompletados = new List<string>();
+    private List<string> recompensasRecogidas = new List<string>();
 
     private void Awake()
     {
@@ -43,14 +46,19 @@ public class GameManager : MonoBehaviour
                 SceneManager.sceneLoaded -= ControlarInventario;
             }
 
-            private void ControlarInventario(Scene escena, LoadSceneMode modo)
-            {
-                if (canvasInventario != null)
-                {
-                    canvasInventario.SetActive(escena.name != "SCN_Menu");
-                    canvasInventario.SetActive(escena.name != "SCN_MG80");
-                }
-            }
+    private void ControlarInventario(Scene escena, LoadSceneMode modo)
+    {
+        if (canvasInventario != null)
+        {
+            canvasInventario.SetActive(
+                escena.name != "SCN_Menu" &&
+                escena.name != "SCN_MG80" &&
+                escena.name != "SCN_MG90" &&
+                escena.name != "PuzzlePiezasDeslizante" &&
+                !estaPausado
+            );
+        }
+    }
 
     private void Update()
     {
@@ -67,6 +75,37 @@ public class GameManager : MonoBehaviour
         canvasPausa.SetActive(estaPausado);
 
         Time.timeScale = estaPausado ? 0 : 1;
+
+        ControlarInventario(SceneManager.GetActiveScene(), LoadSceneMode.Single);
+    }
+
+    public void RegistrarMinijuegoCompletado(string idMinijuego)
+    {
+        if (!minijuegosCompletados.Contains(idMinijuego))
+        {
+            minijuegosCompletados.Add(idMinijuego);
+
+            Debug.Log("Minijuego completado: " + idMinijuego);
+        }
+    }
+
+    public bool MinijuegoCompletado(string idMinijuego)
+    {
+        return minijuegosCompletados.Contains(idMinijuego);
+    }
+
+    public void RegistrarRecompensaRecogida(string idRecompensa)
+    {
+        if (!recompensasRecogidas.Contains(idRecompensa))
+        {
+            recompensasRecogidas.Add(idRecompensa);
+            Debug.Log("Recompensa recogida: " + idRecompensa);
+        }
+    }
+
+    public bool RecompensaRecogida(string idRecompensa)
+    {
+        return recompensasRecogidas.Contains(idRecompensa);
     }
 
     public void GuardarPartida()
@@ -93,6 +132,8 @@ public class GameManager : MonoBehaviour
         datos.escena = SceneManager.GetActiveScene().name;
         datos.indiceCamara = navegador.IndiceActual;
         datos.objetos = inventario.ObtenerObjetos();
+        datos.minijuegosCompletados = new List<string>(minijuegosCompletados);
+        datos.recompensasRecogidas = new List<string>(recompensasRecogidas);
 
         Debug.Log("Objetos guardados: " + datos.objetos.Count);
 
@@ -121,6 +162,13 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator CargarPartida(DatosPartida datos)
     {
+        
+        minijuegosCompletados = datos.minijuegosCompletados ?? new List<string>();
+        recompensasRecogidas = datos.recompensasRecogidas ?? new List<string>();
+
+        Debug.Log("Minijuegos recuperados: " + minijuegosCompletados.Count);
+        Debug.Log("Recompensas recuperadas: " + recompensasRecogidas.Count);
+        
         SceneManager.LoadScene(datos.escena);
 
         yield return null;
@@ -149,6 +197,20 @@ public class GameManager : MonoBehaviour
     public void NuevaPartida()
     {
         Time.timeScale = 1;
+
+        minijuegosCompletados.Clear();
+        recompensasRecogidas.Clear();
+
+        Debug.Log("Minijuegos completados: " + minijuegosCompletados.Count);
+        Debug.Log("Recompensas recogidas: " + recompensasRecogidas.Count);
+
+        if (SCR_GEN_Inventario.Instance != null)
+        {
+            SCR_GEN_Inventario.Instance.CargarObjetos(
+                new System.Collections.Generic.List<string>()
+            );
+        }
+
         SceneManager.LoadScene("SCN_SHA");
     }
 }
