@@ -12,10 +12,11 @@ public class SCR_GEN_Inventario : MonoBehaviour
     }
     public static SCR_GEN_Inventario Instance;
 
-    [SerializeField] private Image imagenObjeto1;
+    [SerializeField] private Image[] imagenesHuecos;
     [SerializeField] private List<ObjetoVisual> imagenesObjetos;
 
-    private List<string> objetos = new List<string>();
+    private List<string> objetos = new List<string>() { "", "", "", "" };
+    private int objetoSeleccionado = -1;
 
 private void Awake()
 {
@@ -24,9 +25,11 @@ private void Awake()
     if (Instance == null)
     {
         Instance = this;
-        DontDestroyOnLoad(gameObject);
 
-        imagenObjeto1.gameObject.SetActive(false);
+        for (int i = 0; i < imagenesHuecos.Length; i++)
+            {
+                imagenesHuecos[i].gameObject.SetActive(false);
+            }
     }
     else
     {
@@ -35,73 +38,164 @@ private void Awake()
 }
     public void AñadirObjeto(string idObjeto, Sprite imagen)
     {
+        if (string.IsNullOrEmpty(idObjeto) || imagen == null)
+        {
+            return;
+        }
+
         if (objetos.Contains(idObjeto))
         {
             Debug.Log("Ya tienes este objeto.");
             return;
         }
 
-        objetos.Add(idObjeto);
+        for (int i = 0; i < objetos.Count; i++)
+        {
+            if (objetos[i] == "")
+            {
+                objetos[i] = idObjeto;
 
-            Debug.Log("Imagen del inventario: " + imagenObjeto1);
-            Debug.Log("Sprite recibido: " + imagen);
+                imagenesHuecos[i].sprite = imagen;
+                imagenesHuecos[i].gameObject.SetActive(true);
 
-            imagenObjeto1.sprite = imagen;
-            imagenObjeto1.gameObject.SetActive(true);
-
-        Debug.Log("Objeto añadido al inventario: " + idObjeto);
+                Debug.Log("Objeto añadido al inventario: " + idObjeto);
+                return;
+            }
+        }
     }
+
+    public void deseleccionar()
+    {
+        if (objetoSeleccionado != -1)
+        {
+            imagenesHuecos[objetoSeleccionado].transform.localScale = Vector3.one;
+            objetoSeleccionado = -1;
+        }
+    }
+
+    public void seleccionarObjeto(int posicion)
+    {
+
+        if (posicion < 0 || posicion >= objetos.Count)
+        {
+            return;
+        }
+
+        if (objetos[posicion] == "")
+        {
+            return;
+        }
+
+        if (objetoSeleccionado == posicion)
+        {
+            deseleccionar();
+        }
+        else
+        {
+            deseleccionar();
+            objetoSeleccionado = posicion;
+            imagenesHuecos[posicion].transform.localScale = new Vector3(1.50f, 1.50f, 1f);
+        }
+    }
+
+    public void retirarObjeto(int posicion)
+    {
+        if (posicion < 0 || posicion >= objetos.Count)
+        {
+            return;
+        }
+
+        if (objetos[posicion] == "")
+        {
+            return;
+        }
+
+        if (objetoSeleccionado == posicion)
+        {
+            deseleccionar();
+        }
+
+        Debug.Log("Objeto retirado del inventario: " + objetos[posicion]);
+
+        objetos[posicion] = "";
+
+        imagenesHuecos[posicion].sprite = null;
+        imagenesHuecos[posicion].gameObject.SetActive(false);
+    }
+
+    public void usarObjetoSeleccionado()
+    {
+        if (objetoSeleccionado != -1)
+        {
+            retirarObjeto(objetoSeleccionado);
+        }
+    }
+
+    public string obtenerObjetoSeleccionado()
+    {
+        if (objetoSeleccionado != -1)
+        {
+            return objetos[objetoSeleccionado];
+        }
+
+        return "";
+    }
+
     public List<string> ObtenerObjetos()
 {
     return new List<string>(objetos);
 }
 
 
-public void CargarObjetos(List<string> objetosGuardados)
-{
-    Debug.Log("INVENTARIO: Iniciando recuperación.");
-
-    objetos.Clear();
-    imagenObjeto1.gameObject.SetActive(false);
-
-    if (objetosGuardados == null)
+    public void CargarObjetos(List<string> objetosGuardados)
     {
-        Debug.LogError("INVENTARIO: La lista guardada es NULL.");
-        return;
-    }
+        Debug.Log("INVENTARIO: Iniciando recuperación.");
+        deseleccionar();
 
-    Debug.Log("INVENTARIO: Objetos recibidos: " + objetosGuardados.Count);
-    Debug.Log("INVENTARIO: Elementos configurados en Imagenes Objetos: " + imagenesObjetos.Count);
-
-    foreach (string id in objetosGuardados)
-    {
-        Debug.Log("INVENTARIO: Buscando objeto: " + id);
-
-        objetos.Add(id);
-
-        bool encontrado = false;
-
-        foreach (ObjetoVisual objeto in imagenesObjetos)
+        for (int i = 0; i < objetos.Count; i++)
         {
-            Debug.Log("INVENTARIO: Comparando con ID: " + objeto.idObjeto);
+            objetos[i] = "";
+            imagenesHuecos[i].gameObject.SetActive(false);
+        }
 
-            if (objeto.idObjeto == id)
+        if (objetosGuardados == null)
+        {
+            Debug.LogError("INVENTARIO: La lista guardada es NULL.");
+            return;
+        }
+
+        for (int i = 0; i < objetosGuardados.Count && i < objetos.Count; i++)
+        {
+            string id = objetosGuardados[i];
+
+            if (string.IsNullOrEmpty(id))
             {
-                imagenObjeto1.sprite = objeto.imagen;
-                imagenObjeto1.gameObject.SetActive(true);
+                continue;
+            }
 
-                Debug.Log("INVENTARIO: Imagen recuperada correctamente: " + id);
-                encontrado = true;
-                break;
+            bool encontrado = false;
+
+            foreach (ObjetoVisual objeto in imagenesObjetos)
+            {
+                if (objeto.idObjeto == id)
+                {
+                    objetos[i] = id;
+
+                    imagenesHuecos[i].sprite = objeto.imagen;
+                    imagenesHuecos[i].gameObject.SetActive(true);
+
+                    Debug.Log("INVENTARIO: Imagen recuperada correctamente: " + id);
+                    encontrado = true;
+                    break;
+                }
+            }
+
+            if (!encontrado)
+            {
+                Debug.LogError("INVENTARIO: No se encontró la imagen para: " + id);
             }
         }
-
-        if (!encontrado)
-        {
-            Debug.LogError("INVENTARIO: No se encontró la imagen para: " + id);
-        }
     }
-}
 
 
 }
