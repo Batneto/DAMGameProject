@@ -212,7 +212,7 @@ GameObject:
   - component: {fileID: 616186883}
   - component: {fileID: 616186882}
   m_Layer: 5
-  m_Name: Button
+  m_Name: PuertaBoton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -251,6 +251,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SCR_GEN_ClickPuerta
   sigEscena: SCN_SHA
   guardarPlano: {fileID: 11400000, guid: 62c7f709064f47342973adb4222e38b7, type: 2}
+  guardar: 0
   idPlano: 0
 --- !u!114 &616186883
 MonoBehaviour:
