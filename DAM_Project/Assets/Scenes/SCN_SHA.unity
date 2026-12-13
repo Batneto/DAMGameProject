@@ -918,7 +918,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5faa957abbb6854c8266b1f91786952, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SCR_GEN_ClickPuerta
-  sigEscena: SCN_SWC
+  sigEscena: SCN_SWC2
   guardarPlano: {fileID: 11400000, guid: 62c7f709064f47342973adb4222e38b7, type: 2}
   guardar: 1
   idPlano: 3
