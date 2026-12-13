@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class VictoriaPuzzleDeslizante : MonoBehaviour
 {
@@ -48,6 +49,11 @@ public class VictoriaPuzzleDeslizante : MonoBehaviour
         if (piezasBienColocadas == true && piezaIntrusa.activeSelf == false && piezaFantasmaB.fantasmaCorrecto == true && victoriaPuzzleDeslizante == false)
         {
             victoriaPuzzleDeslizante = true; //el jugador ha completado el puzzle correctamente
+            
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.RegistrarMinijuegoCompletado("PuzzlePiezasDeslizante");
+            }
 
             for (int i = 0; i < piezas.Length; i++) //Una vez el jugador ha completado el puzzle se hace el bucle para ir recorriendo cada una de las piezas del puzzle
             {
@@ -73,5 +79,6 @@ public class VictoriaPuzzleDeslizante : MonoBehaviour
     void VolverRecreativa() //cuando el puzzle se ha completado correctamente y han pasado los 5s el jugador vuelve a la escena de la recreativa (por programar)
     {
         Debug.Log("Volviendo a la Recreativa");
+        SceneManager.LoadScene("SCN_S00");
     }
 }
