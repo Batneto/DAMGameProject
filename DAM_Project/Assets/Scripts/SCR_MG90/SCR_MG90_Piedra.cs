@@ -33,7 +33,7 @@ public class SCR_MG90_Piedra : MonoBehaviour
     private void FixedUpdate()
     {
         //Verificar velocidad de la piedraa
-        Debug.Log($"Velocidad piedra: {ultimaVelocidad:F2}");
+        //Debug.Log($"Velocidad piedra: {ultimaVelocidad:F2}");
 
         // Guardamos la velocidad en cada paso de física, antes de que ocurra cualquier choque
         ultimaVelocidad = rb.linearVelocity.magnitude;
