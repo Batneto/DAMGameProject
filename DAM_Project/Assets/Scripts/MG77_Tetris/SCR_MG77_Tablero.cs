@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class SCR_MG77_ : MonoBehaviour
@@ -7,6 +8,7 @@ public class SCR_MG77_ : MonoBehaviour
     const int filas = 10;
     const int columnas = 6;
     string piezaSelec;
+    Vector2Int posInicial;
 
     bool[,] tabla = new bool[filas, columnas]; //Un array de 10 filas x 6 columnas que dará instrucciones a las casillas de la UI. Es como una tabla vacía de 10x6 en la que puedes escribir ints
 
@@ -22,61 +24,102 @@ public class SCR_MG77_ : MonoBehaviour
         //OcuparCasilla(22);
     }
 
-    public void OcuparCasilla(int fila, int columna)
-    {
-        //int fila = n / 6;
-        //int columna = n % 6;
-
-        tabla[fila, columna] = true;
-    }
-
     public void SeleccionarPieza(string pieza)
     {
         piezaSelec = pieza;
+        posInicial = new Vector2Int(2, 6);
+        EventSystem.current.SetSelectedGameObject(null); // limpia la selección
         Debug.Log("Has pulsado la pieza " + pieza);
     }
+
+    bool EnRango(int fila, int columna) =>
+       fila >= 0 && fila < filas && columna >= 0 && columna < columnas;
+
+    bool PosicionValida(Vector2Int pos)
+    {
+        foreach (Vector2Int v in SCR_MG77_Piezas.Piezas[piezaSelec])
+        {
+            int f = v.y + pos.y;
+            int c = v.x + pos.x;
+            if (!EnRango(f, c)) return false;
+            if (tabla[f, c]) return false;   // no solapar con piezas ya colocadas
+        }
+
+        return true;
+    }
+
+    public void ColocarPieza()
+    {
+        if (!PosicionValida(posInicial)) return;
+
+        foreach (Vector2Int v in SCR_MG77_Piezas.Piezas[piezaSelec])
+            tabla[v.y + posInicial.y, v.x + posInicial.x] = true;
+
+        piezaSelec = null; // pieza ya fijada
+    }
+
     void Update()
     {
 
-        //Comprueba cada casilla y la colorea si está ocupada
-        for (int fila = 0; fila < filas; fila++)
+        if (!string.IsNullOrEmpty(piezaSelec))
         {
-            for (int columna = 0; columna < columnas; columna++)
-            {
-                int indice = fila * columnas + columna;
-                bool ocupada = tabla[fila, columna];
+            Vector2Int mov = Vector2Int.zero; //Vector mov es la variable que almacena las coordenadas nuevas a las q se mueve la pieza
 
-                if (ocupada)
+            if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) mov.y -= 1;
+            if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) mov.y += 1;
+            if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow)) mov.x -= 1;
+            if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow)) mov.x += 1;
+
+            if (mov != Vector2Int.zero)
+            {
+                Vector2Int nuevaPos = posInicial + mov;
+                if (PosicionValida(nuevaPos))
                 {
-                    casillas[indice].sprite = spriteCasilla;
-                    casillas[indice].color = Color.white;
+                    posInicial = nuevaPos;
                 }
             }
+
+            if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return))
+            {
+                ColocarPieza();
+            }
+
+            Dibujar();
+
         }
+
+    }
+
+    void Dibujar()
+    {
+        // Copia temporal del tablero
+        bool[,] vista = (bool[,])tabla.Clone();
 
         if (!string.IsNullOrEmpty(piezaSelec))
         {
-            switch (piezaSelec)
+            foreach (Vector2Int v in SCR_MG77_Piezas.Piezas[piezaSelec])
             {
-                case "PT1":
-
-                    Vector2Int[] casillasPieza = SCR_MG77_Piezas.Piezas[piezaSelec];
-
-                    foreach (Vector2Int v in casillasPieza)
-                    {
-                        int columna = v.x + 2;
-                        int fila = v.y + 6;
-
-                        OcuparCasilla(fila, columna);
-                    }
-
-                    break;
+                int fila = v.y + posInicial.y;
+                int columna = v.x + posInicial.x;
+                if (EnRango(fila, columna))
+                    vista[fila, columna] = true;
             }
-
         }
 
-
-
+        for (int fila = 0; fila < filas; fila++)
+            for (int columna = 0; columna < columnas; columna++)
+            {
+                int idx = fila * columnas + columna;
+                if (vista[fila, columna])
+                {
+                    casillas[idx].sprite = spriteCasilla;
+                    casillas[idx].color = Color.white;
+                }
+                else
+                {
+                    casillas[idx].color = new Color(1, 1, 1, 0);
+                }
+            }
     }
 }
 

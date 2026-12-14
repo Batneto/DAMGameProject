@@ -1,2 +1,12 @@
 fileFormatVersion: 2
 guid: 4b176995591abc84580e8a211786dcdc
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - spriteCasilla: {fileID: -5164610169732008988, guid: 8f83eb774e6554246b1a30c4366786d0, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
