@@ -433,7 +433,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 44571477}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1191655079}
+        m_TargetAssemblyTypeName: SCR_MG77_, Assembly-CSharp
+        m_MethodName: SeleccionarPieza
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: PS1
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &44571477
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -703,7 +715,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 58953277}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1191655079}
+        m_TargetAssemblyTypeName: SCR_MG77_, Assembly-CSharp
+        m_MethodName: SeleccionarPieza
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: PJ1
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &58953277
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2377,7 +2401,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 755342785}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1191655079}
+        m_TargetAssemblyTypeName: SCR_MG77_, Assembly-CSharp
+        m_MethodName: SeleccionarPieza
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: PT2
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!222 &755342784
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2876,7 +2912,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 970257167}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1191655079}
+        m_TargetAssemblyTypeName: SCR_MG77_, Assembly-CSharp
+        m_MethodName: SeleccionarPieza
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: PO
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!222 &970257166
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3304,7 +3352,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1093887969}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1191655079}
+        m_TargetAssemblyTypeName: SCR_MG77_, Assembly-CSharp
+        m_MethodName: SeleccionarPieza
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: PI
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1093887969
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3721,6 +3781,7 @@ GameObject:
   - component: {fileID: 1191655076}
   - component: {fileID: 1191655078}
   - component: {fileID: 1191655077}
+  - component: {fileID: 1191655079}
   m_Layer: 5
   m_Name: Cuadricula
   m_TagString: Untagged
@@ -3839,6 +3900,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1191655075}
   m_CullTransparentMesh: 1
+--- !u!114 &1191655079
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1191655075}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b176995591abc84580e8a211786dcdc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SCR_MG77_
+  spriteCasilla: {fileID: -5164610169732008988, guid: 8f83eb774e6554246b1a30c4366786d0, type: 3}
 --- !u!1 &1377545897
 GameObject:
   m_ObjectHideFlags: 0
@@ -3995,7 +4069,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1396787802}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1191655079}
+        m_TargetAssemblyTypeName: SCR_MG77_, Assembly-CSharp
+        m_MethodName: SeleccionarPieza
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: PL2
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!222 &1396787801
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4539,7 +4625,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1718602620}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1191655079}
+        m_TargetAssemblyTypeName: SCR_MG77_, Assembly-CSharp
+        m_MethodName: SeleccionarPieza
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: PL1
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1718602620
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4651,7 +4749,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1758741476}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1191655079}
+        m_TargetAssemblyTypeName: SCR_MG77_, Assembly-CSharp
+        m_MethodName: SeleccionarPieza
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: PT1
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1758741476
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6008,7 +6118,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2040364971}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1191655079}
+        m_TargetAssemblyTypeName: SCR_MG77_, Assembly-CSharp
+        m_MethodName: SeleccionarPieza
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: PS2
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2040364971
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6203,7 +6325,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2045931960}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1191655079}
+        m_TargetAssemblyTypeName: SCR_MG77_, Assembly-CSharp
+        m_MethodName: SeleccionarPieza
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: PJ2
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2045931960
 MonoBehaviour:
   m_ObjectHideFlags: 0
