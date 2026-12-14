@@ -41,7 +41,7 @@ public class SCR_MG90_GameManager : MonoBehaviour
                 {
                     RioB_0.SetActive(false);
                     RioB_1.SetActive(true);
-                }
+                }       
                 else
                 {
                     RioB_0.SetActive(true);
@@ -57,6 +57,14 @@ public class SCR_MG90_GameManager : MonoBehaviour
                 RioB_0.SetActive(false);
                 RioB_1.SetActive(false);
                 break;
+        }
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
         }
     }
 
