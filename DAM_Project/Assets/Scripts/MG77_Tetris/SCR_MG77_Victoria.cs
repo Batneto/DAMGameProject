@@ -22,7 +22,7 @@ void Update ()
             
             if (GameManager.Instance != null)
             {
-                GameManager.Instance.RegistrarMinijuegoCompletado("PuzzlePiezasDeslizante");
+                GameManager.Instance.RegistrarMinijuegoCompletado("MG77");
             }
              
             SceneManager.LoadScene(sigEscena);
