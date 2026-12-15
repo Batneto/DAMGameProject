@@ -20,6 +20,22 @@ public class SCR_MG77_Tablero : MonoBehaviour
     public Sprite[] spritesFantasma;
     public float vel = 4f; //4 fps
 
+    [Header("Sonidos")]
+    public AudioClip mover;
+    public AudioClip colocar;
+    public AudioClip sonidoGameOver;
+    public AudioSource audioSource;
+
+    [System.Serializable]
+    public class PiezaInicial
+    {
+        public string nombrePieza;
+        public Vector2Int posicion;
+    }
+    
+    [Header("Piezas iniciales")]
+    public PiezaInicial[] piezasIniciales;
+
     const int filas = 10;
     const int columnas = 6;
     string piezaSelec;
@@ -29,16 +45,36 @@ public class SCR_MG77_Tablero : MonoBehaviour
     bool gameOver = false;
     float tiempoInicioGameOver;
 
-
     bool[,] tabla = new bool[filas, columnas]; //Un array de 10 filas x 6 columnas que dará instrucciones a las casillas de la UI. Es como una tabla vacía de 10x6 en la que puedes escribir ints
-
     Image[] casillas = new Image[filas * columnas]; //Conexión con el grid UI de 60 casillas
+
 
     void Start()
     {
+
         for (int i = 0; i < casillas.Length; i++)
         {
             casillas[i] = transform.GetChild(i).GetComponent<Image>(); //Recoge las 60 imagenes de casillas
+        }
+
+        if(piezasIniciales != null)
+        {
+            foreach(PiezaInicial pi in piezasIniciales)
+            {
+                foreach (Vector2Int v in SCR_MG77_Piezas.Piezas[pi.nombrePieza])
+                {
+                    int f = v.y + pi.posicion.y;
+                    int c = v.x + pi.posicion.x;
+                    if (EnRango(f, c))
+                    {
+                        tabla[f,c] = true;
+                    }
+                    else
+                    {
+                        Debug.LogWarning("Pieza inicial fuera de rango: " + pi.nombrePieza);
+                    }
+                }
+            }
         }
     }
 
@@ -109,7 +145,7 @@ public class SCR_MG77_Tablero : MonoBehaviour
             GameOver(huecos);
         }
 
-
+        audioSource.PlayOneShot(colocar);
     }
 
     void GameOver(bool[,] huecos)
@@ -120,6 +156,7 @@ public class SCR_MG77_Tablero : MonoBehaviour
         huecosGameover = huecos;
         tiempoInicioGameOver = Time.time;
         pantallaGameOver.SetActive(true);
+        audioSource.PlayOneShot(sonidoGameOver);
         Debug.Log("Game over...");
 
     }
@@ -202,10 +239,26 @@ public class SCR_MG77_Tablero : MonoBehaviour
         {
             Vector2Int mov = Vector2Int.zero; //Vector mov es la variable que almacena las coordenadas nuevas a las q se mueve la pieza
 
-            if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) mov.y -= 1;
-            if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) mov.y += 1;
-            if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow)) mov.x -= 1;
-            if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow)) mov.x += 1;
+            if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
+            {
+                mov.y -= 1;
+                audioSource.PlayOneShot(mover);
+            }
+            if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
+            {
+                mov.y += 1;
+                audioSource.PlayOneShot(mover);
+            } 
+            if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow))
+            {
+                mov.x -= 1;
+                audioSource.PlayOneShot(mover);
+            }
+            if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow))
+            {
+                mov.x += 1;
+                audioSource.PlayOneShot(mover);
+            }
 
             if (mov != Vector2Int.zero)
             {
