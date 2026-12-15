@@ -12,5 +12,6 @@ public class SCR_MG90_Porton : MonoBehaviour
 
         SCR_MG90_GameManager.Instance.ActivarPalanca(letra);
         gameObject.SetActive(false);
+        SCR_MG90_AudioManager.Instance.ReproducirRomperPorton();
     }
 }

@@ -12,6 +12,7 @@ public class SCR_MG90_DetectorPalanca : MonoBehaviour
         if(other.CompareTag("Player"))
         {
             SCR_MG90_GameManager.Instance.ActivarPalanca(letra);
+            SCR_MG90_AudioManager.Instance.ReproducirPalanca();
         }
     }
 
