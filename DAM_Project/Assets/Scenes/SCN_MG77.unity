@@ -2998,7 +2998,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 790a8d5b4e7e3cf47839fb4c51c2cb08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SCR_MG77_Victoria
-  pantallaFin: {fileID: 859573906}
+  pantallaVictoria: {fileID: 859573906}
   sigEscena: SCN_SWC
 --- !u!114 &859573909
 MonoBehaviour:

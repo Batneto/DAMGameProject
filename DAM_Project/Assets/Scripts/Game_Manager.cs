@@ -211,6 +211,6 @@ public class GameManager : MonoBehaviour
             );
         }
 
-        SceneManager.LoadScene("SCN_SHA");
+        SceneManager.LoadScene("SCN_SWC");
     }
 }
