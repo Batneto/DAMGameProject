@@ -9,6 +9,7 @@ public class SCR_MG90_GameManager : MonoBehaviour
     [SerializeField] private GameObject RioB_0;
     [SerializeField] private GameObject RioB_1;
     [SerializeField] private GameObject RioCompleto;   //con los trozos que no estan en los segmentos
+    [SerializeField] private GameObject PanelVictoria;
 
     private bool palancaA_estado0 = true;
     private bool palancaB_estado0 = true;
@@ -56,6 +57,9 @@ public class SCR_MG90_GameManager : MonoBehaviour
                 RioA_1.SetActive(false);
                 RioB_0.SetActive(false);
                 RioB_1.SetActive(false);
+                PanelVictoria.SetActive(true);
+                Time.timeScale = 0f;
+                StartCoroutine(CambiarEscena());
                 break;
         }
     }
@@ -66,6 +70,12 @@ public class SCR_MG90_GameManager : MonoBehaviour
         {
             UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
         }
+    }
+
+    private System.Collections.IEnumerator CambiarEscena()
+    {
+        yield return new WaitForSecondsRealtime(3f);
+        UnityEngine.SceneManagement.SceneManager.LoadScene("SCN_S90");
     }
 
 }
