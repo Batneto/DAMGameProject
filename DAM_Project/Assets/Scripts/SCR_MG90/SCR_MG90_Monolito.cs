@@ -31,13 +31,15 @@ public class SCR_MG90_Monolito : MonoBehaviour
             {
                 sr.sprite = sprite1;  //lo activa
                 SCR_MG90_AudioManager.Instance.ReproducirMonolito();
+                //SCR_MG90_AudioManager.Instance.ReproducirAguaFadeIn(); 
                 estadoMonolito0 = false;
                 piedra.CambiarSentido(direccionAbajo);  //mueve la piedra abajo
             }
             else
             {
                 sr.sprite = sprite0; //lo apaga
-                SCR_MG90_AudioManager.Instance.ReproducirMonolito();
+                SCR_MG90_AudioManager.Instance.ReproducirMonolito(); 
+                //SCR_MG90_AudioManager.Instance.ReproducirAguaFadeIn();
                 estadoMonolito0 = true;
                 piedra.CambiarSentido(direccionArriba);  //mueve la piedra arriba
             }

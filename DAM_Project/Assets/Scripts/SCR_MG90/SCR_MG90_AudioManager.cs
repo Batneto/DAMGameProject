@@ -8,6 +8,8 @@ public class SCR_MG90_AudioManager : MonoBehaviour
     [SerializeField] private AudioClip sonidoPalanca;
     [SerializeField] private AudioClip sonidoMonolito;
     [SerializeField] private AudioClip sonidoRomperPorton;
+    [SerializeField] private AudioClip sonidoAgua;
+    [SerializeField] private AudioClip sonidoAguaFadeIn;
     // Añade aquí los que vayas necesitando
 
     private AudioSource audioSource;
@@ -31,5 +33,15 @@ public class SCR_MG90_AudioManager : MonoBehaviour
     public void ReproducirRomperPorton()
     {
         if (sonidoRomperPorton != null) audioSource.PlayOneShot(sonidoRomperPorton);
+    }
+
+    public void ReproducirAgua()
+    {
+        if (sonidoAgua != null) audioSource.PlayOneShot(sonidoAgua);
+    }
+
+    public void ReproducirAguaFadeIn()
+    {
+        if (sonidoAguaFadeIn != null) audioSource.PlayOneShot(sonidoAguaFadeIn);
     }
 }

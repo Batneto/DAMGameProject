@@ -5488,6 +5488,8 @@ MonoBehaviour:
   sonidoPalanca: {fileID: 8300000, guid: 12de052372eb41a44bf6befecdea1ece, type: 3}
   sonidoMonolito: {fileID: 8300000, guid: fe07d881faf35094bb591a8bd6e0ae18, type: 3}
   sonidoRomperPorton: {fileID: 8300000, guid: 6d4dc0e66de3bfc42ba4619b51f61113, type: 3}
+  sonidoAgua: {fileID: 8300000, guid: 411e16fe544dffe42b5cdb29e35be5e9, type: 3}
+  sonidoAguaFadeIn: {fileID: 8300000, guid: 23046623f94062847b09e499dabfbc62, type: 3}
 --- !u!82 &1261838887
 AudioSource:
   m_ObjectHideFlags: 0
