@@ -1,13 +1,14 @@
 using UnityEngine;
 
-// Una celda: dos puertas, un boton y una zona (trigger) por donde pasa el fantasma.
+// Una celda: dos puertas, varios botones y una zona (trigger) por donde pasa el fantasma.
+// Se arma cuando estan pulsados TODOS sus botones.
 public class PacmanCelda : MonoBehaviour
 {
-    public int color;                 // 0 rojo, 1 cian, 2 naranja, 3 rosa
+    public int color;                 // 0 rojo, 1 morado, 2 verde
     public PacmanJuego juego;
     public GameObject puertaIzq;
     public GameObject puertaDer;
-    public SpriteRenderer boton;
+    public SpriteRenderer[] botones;   // una celda puede tener varios botones del mismo color
 
     // OPCIONAL: tus propios sprites. Si los dejas vacios, el script usa colores como antes.
     public Sprite botonApagado;
@@ -15,7 +16,8 @@ public class PacmanCelda : MonoBehaviour
     public Sprite puertaAbierta;          // si esta vacio, la puerta abierta no se dibuja
     public Sprite puertaCerrada;
 
-    public bool botonPulsado;
+    public bool botonPulsado;             // true cuando estan pulsados TODOS los botones
+    bool[] pulsados;
     public bool cerrada;
     public bool capturada;
 
@@ -24,6 +26,7 @@ public class PacmanCelda : MonoBehaviour
 
     void Start()
     {
+        pulsados = new bool[botones.Length];
         Abrir();
     }
 
@@ -37,6 +40,11 @@ public class PacmanCelda : MonoBehaviour
             tiempoCerrada = tiempoCerrada + Time.deltaTime;
             if (tiempoCerrada > 3f) Abrir();
         }
+        for (int i = 0; i < botones.Length; i++)
+        {
+                if (!pulsados[i] && Vector2.Distance(juego.jugador.transform.position, botones[i].transform.position) < 0.4f)
+                    PulsarBoton(botones[i].gameObject);
+            }
     }
 
     void PonerPuertas(bool cerrar)
@@ -77,34 +85,54 @@ public class PacmanCelda : MonoBehaviour
         espera = 2f;       // evita que el impostor vuelva a quedar atrapado nada mas salir
     }
 
-    public void PulsarBoton()
+    // Pacman pisa un boton: se marca ese y se mira si ya estan todos
+    public void PulsarBoton(GameObject quien)
     {
+        for (int i = 0; i < botones.Length; i++)
+        {
+            if (botones[i].gameObject == quien) pulsados[i] = true;
+        }
+
         botonPulsado = true;
+        for (int i = 0; i < pulsados.Length; i++)
+        {
+            if (!pulsados[i]) botonPulsado = false;
+        }
         PintarBoton();
     }
 
     void PintarBoton()
     {
-        if (botonApagado != null && botonEncendido != null)
+        for (int i = 0; i < botones.Length; i++)
         {
-            // con tus sprites: se cambia el dibujo y no se tine
-            if (botonPulsado) boton.sprite = botonEncendido;
-            else boton.sprite = botonApagado;
-            boton.color = Color.white;
-        }
-        else
-        {
-            Color c = juego.colores[color];
-            if (!botonPulsado) c = c * 0.35f;    // apagado = mas oscuro
-            c.a = 1;
-            boton.color = c;
+            SpriteRenderer b = botones[i];
+            if (botonApagado != null && botonEncendido != null)
+            {
+                // con tus sprites: se cambia el dibujo y no se tine (cada boton se enciende al pisarlo)
+                if (pulsados[i]) b.sprite = botonEncendido;
+                else b.sprite = botonApagado;
+                b.color = Color.white;
+            }
+            else
+            {
+                Color c = juego.colores[color];
+                if (!pulsados[i]) c = c * 0.35f;    // apagado = mas oscuro
+                c.a = 1;
+                b.color = c;
+            }
         }
     }
 
-    // ¿esta esa posicion dentro de la celda (5 casillas)?
+    // ¿esta esa posicion dentro de la celda (5 casillas: puerta, 3 de suelo, puerta)?
     public bool Contiene(Vector3 p)
     {
         return Mathf.Abs(p.y - transform.position.y) < 0.5f && Mathf.Abs(p.x - transform.position.x) < 2.5f;
+    }
+
+    // para los fantasmas ajenos: la celda son las 3 casillas del interior (los fantasmas si pasan por donde estan las puertas)
+    public bool ContieneFantasma(Vector3 p)
+    {
+        return Mathf.Abs(p.y - transform.position.y) < 0.5f && Mathf.Abs(p.x - transform.position.x) < 1.5f;
     }
 
     // Unity llama a esto mientras algo esta dentro de la zona de la celda

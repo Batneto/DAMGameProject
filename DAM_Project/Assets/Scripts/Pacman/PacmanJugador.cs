@@ -63,11 +63,6 @@ public class PacmanJugador : MonoBehaviour
         {
             juego.Morir();
         }
-        else if (otro.CompareTag("Punto"))
-        {
-            Destroy(otro.gameObject);
-            juego.SumarPuntos(10);
-        }
     }
 
     // El boton solo se pulsa si pasas POR ENCIMA (casi en el centro)
@@ -75,7 +70,7 @@ public class PacmanJugador : MonoBehaviour
     {
         if (otro.CompareTag("Boton") && Vector2.Distance(transform.position, otro.transform.position) < 0.25f)
         {
-            otro.GetComponentInParent<PacmanCelda>().PulsarBoton();
+            otro.GetComponentInParent<PacmanCelda>().PulsarBoton(otro.gameObject);
         }
     }
 }

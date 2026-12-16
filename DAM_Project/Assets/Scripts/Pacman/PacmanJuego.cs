@@ -6,13 +6,14 @@ using UnityEngine.SceneManagement;
 public class PacmanJuego : MonoBehaviour
 {
     public Color[] colores;              // color de cada quesito: rojo, morado, verde
-    public Sprite[] spritesFantasma;     // sprite de cada color: rojo, morado, verde              
+    public Sprite[] spritesRojo;         // los 6 sprites de cada fantasma (pares 0/1, 2/3, 4/5 = cola movida)
+    public Sprite[] spritesMorado;
+    public Sprite[] spritesVerde;
     public PacmanJugador jugador;
     public PacmanFantasma[] fantasmas;   
     public PacmanFantasma impostor;
     public PacmanCelda[] celdas;
 
-    public Text textoPuntos;
     public Text textoVidas;              
     public Image[] quesitos;             
     public GameObject panelInicio;
@@ -25,7 +26,6 @@ public class PacmanJuego : MonoBehaviour
     public string escenaVuelta = "SCN_S80";
     public bool ganado;
 
-    int puntos;
     int capturados;
 
     void Start()
@@ -35,7 +35,6 @@ public class PacmanJuego : MonoBehaviour
         panelFinal.SetActive(false);
         botonStart.onClick.AddListener(Empezar);
         botonOtraVez.onClick.AddListener(Volver);
-        textoPuntos.text = "PUNTOS: 0";
         PintarVidas();                   // NUEVO
     }
 
@@ -47,7 +46,7 @@ public class PacmanJuego : MonoBehaviour
             Empezar();
         }
 
-        
+        // TRUCO DE PRUEBAS: con la P te pasas el juego (borra estas 4 lineas al terminar)
         if (Input.GetKeyDown(KeyCode.P) && !ganado)
         {
             Ganar();
@@ -65,10 +64,12 @@ public class PacmanJuego : MonoBehaviour
         Time.timeScale = 1;
     }
 
-    public void SumarPuntos(int cantidad)
+    // devuelve el sprite (frame 0..5) del fantasma del color indicado
+    public Sprite DameSprite(int color, int frame)
     {
-        puntos = puntos + cantidad;
-        textoPuntos.text = "PUNTOS: " + puntos;
+        if (color == 0) return spritesRojo[frame];
+        if (color == 1) return spritesMorado[frame];
+        return spritesVerde[frame];
     }
 
     
@@ -82,7 +83,6 @@ public class PacmanJuego : MonoBehaviour
     {
         quesitos[capturados].color = colores[color];
         capturados++;
-        SumarPuntos(500);
         if (capturados == fantasmas.Length)
         {
             impostor.Irse();
@@ -126,7 +126,15 @@ public class PacmanJuego : MonoBehaviour
     public void Volver()
     {
         Time.timeScale = 1;
-        SceneManager.LoadScene(escenaVuelta);
+        if (Application.CanStreamedLevelBeLoaded(escenaVuelta))
+        {
+            SceneManager.LoadScene(escenaVuelta);
+        }
+        else
+        {
+            Debug.Log("No existe la escena " + escenaVuelta + ", se reinicia el minijuego.");
+            Reiniciar();
+        }
     }
 
     public void Reiniciar()
