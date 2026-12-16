@@ -52,6 +52,7 @@ public class GameManager : MonoBehaviour
         {
             canvasInventario.SetActive(
                 escena.name != "SCN_Menu" &&
+                escena.name != "SCN_MG77" &&
                 escena.name != "SCN_MG80" &&
                 escena.name != "SCN_MG90" &&
                 escena.name != "PuzzlePiezasDeslizante" &&
