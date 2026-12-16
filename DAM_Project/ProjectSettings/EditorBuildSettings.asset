@@ -30,6 +30,12 @@ EditorBuildSettings:
     path: Assets/Scenes/SCN_SWC.unity
     guid: 4109c9758ff65cf4288fd8ada796099e
   - enabled: 1
+    path: Assets/Scenes/SCN_SWC2.unity
+    guid: 1bc26e1039e4d4844819d51a26e919a3
+  - enabled: 1
+    path: Assets/Scenes/SCN_MG77.unity
+    guid: 5a49bd9501e10ae4c95be96056d0b180
+  - enabled: 1
     path: Assets/Scenes/SCN_SHA.unity
     guid: 59a01b68587481f47bd41324de8b589a
   - enabled: 1
@@ -51,14 +57,11 @@ EditorBuildSettings:
     path: Assets/Scenes/SCN_SFIN.unity
     guid: 3b7e565e706b5804dbf25345c42201cf
   - enabled: 1
-    path: Assets/Scenes/PuzzlePiezasDeslizante.unity
-    guid: 6ef932558baa47247b4da957f5e84b48
-  - enabled: 1
     path: Assets/Scenes/SCN_MG90.unity
     guid: 04a74a9c019e26744ae92a71c4259fd3
   - enabled: 1
-    path: Assets/Scenes/SCN_SWC2.unity
-    guid: 1bc26e1039e4d4844819d51a26e919a3
+    path: Assets/Scenes/PuzzlePiezasDeslizante.unity
+    guid: 6ef932558baa47247b4da957f5e84b48
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
