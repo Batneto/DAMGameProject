@@ -59,6 +59,10 @@ public class SCR_MG90_GameManager : MonoBehaviour
                 RioB_1.SetActive(false);
                 PanelVictoria.SetActive(true);
                 Time.timeScale = 0f;
+                if (GameManager.Instance != null)
+                {
+                GameManager.Instance.RegistrarMinijuegoCompletado("MG90");
+                }
                 StartCoroutine(CambiarEscena());
                 break;
         }
