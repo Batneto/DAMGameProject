@@ -838,9 +838,27 @@ MonoBehaviour:
   - {r: 0.86, g: 0.2, b: 0.27, a: 1}
   - {r: 0.55, g: 0.27, b: 0.82, a: 1}
   - {r: 0.18, g: 0.8, b: 0.45, a: 1}
-  spritesRojo: []
-  spritesMorado: []
-  spritesVerde: []
+  spritesRojo:
+  - {fileID: 8320025121885212575, guid: f3f62191caf134d4b952c45e1b638a4e, type: 3}
+  - {fileID: -5902410671378375260, guid: f3f62191caf134d4b952c45e1b638a4e, type: 3}
+  - {fileID: -5301574988013399679, guid: f3f62191caf134d4b952c45e1b638a4e, type: 3}
+  - {fileID: -7327085589296858277, guid: f3f62191caf134d4b952c45e1b638a4e, type: 3}
+  - {fileID: -7488680088342089562, guid: f3f62191caf134d4b952c45e1b638a4e, type: 3}
+  - {fileID: -7587140258141550824, guid: f3f62191caf134d4b952c45e1b638a4e, type: 3}
+  spritesMorado:
+  - {fileID: 9132902311495590693, guid: 04432cc5fe7f78949953b8f48e317608, type: 3}
+  - {fileID: -5485321992218922508, guid: 04432cc5fe7f78949953b8f48e317608, type: 3}
+  - {fileID: -27332928410881320, guid: 04432cc5fe7f78949953b8f48e317608, type: 3}
+  - {fileID: 4806761792991434919, guid: 04432cc5fe7f78949953b8f48e317608, type: 3}
+  - {fileID: -7040396792726571911, guid: 04432cc5fe7f78949953b8f48e317608, type: 3}
+  - {fileID: 5060356205970581665, guid: 04432cc5fe7f78949953b8f48e317608, type: 3}
+  spritesVerde:
+  - {fileID: 6047062998020310423, guid: 618fdf365d9e2574f88917a67a5dd1a9, type: 3}
+  - {fileID: -548784668253678804, guid: 618fdf365d9e2574f88917a67a5dd1a9, type: 3}
+  - {fileID: 5832762620834074491, guid: 618fdf365d9e2574f88917a67a5dd1a9, type: 3}
+  - {fileID: -6561228243207086573, guid: 618fdf365d9e2574f88917a67a5dd1a9, type: 3}
+  - {fileID: 9161977135024222472, guid: 618fdf365d9e2574f88917a67a5dd1a9, type: 3}
+  - {fileID: -3060604951699158601, guid: 618fdf365d9e2574f88917a67a5dd1a9, type: 3}
   jugador: {fileID: 2537}
   fantasmas:
   - {fileID: 2543}
@@ -2203,7 +2221,9 @@ MonoBehaviour:
   juego: {fileID: 2531}
   puertaIzq: {fileID: 2574}
   puertaDer: {fileID: 2578}
-  botones: []
+  botones:
+  - {fileID: 5003743}
+  - {fileID: 5003747}
   botonApagado: {fileID: 1283667507198311472, guid: 353c77de5fa99614d874748f35b38083, type: 3}
   botonEncendido: {fileID: 6704345199947568083, guid: 353c77de5fa99614d874748f35b38083, type: 3}
   puertaAbierta: {fileID: 0}
@@ -2679,7 +2699,10 @@ MonoBehaviour:
   juego: {fileID: 2531}
   puertaIzq: {fileID: 2593}
   puertaDer: {fileID: 2597}
-  botones: []
+  botones:
+  - {fileID: 5003751}
+  - {fileID: 5003755}
+  - {fileID: 5003759}
   botonApagado: {fileID: -2313800740863393200, guid: 353c77de5fa99614d874748f35b38083, type: 3}
   botonEncendido: {fileID: 6980358693319295402, guid: 353c77de5fa99614d874748f35b38083, type: 3}
   puertaAbierta: {fileID: 0}
@@ -3155,7 +3178,10 @@ MonoBehaviour:
   juego: {fileID: 2531}
   puertaIzq: {fileID: 2612}
   puertaDer: {fileID: 2616}
-  botones: []
+  botones:
+  - {fileID: 5003763}
+  - {fileID: 5003767}
+  - {fileID: 5003771}
   botonApagado: {fileID: 3926075118861805366, guid: 353c77de5fa99614d874748f35b38083, type: 3}
   botonEncendido: {fileID: -7004247576061395343, guid: 353c77de5fa99614d874748f35b38083, type: 3}
   puertaAbierta: {fileID: 0}

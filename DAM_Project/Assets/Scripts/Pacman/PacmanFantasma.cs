@@ -7,7 +7,10 @@ public class PacmanFantasma : MonoBehaviour
     public const int VAGA = 0;        
     public const int ENCERRADO = 1;   
     public const int ATRAPADO = 2;    
-    public const int SE_VA = 3;       
+    public const int SE_VA = 3;     
+    const int ENFADADO = 4;
+    const int SORPRENDIDO = 2;
+    const int ENTRECERRADO = 0;  
 
     public PacmanJuego juego;
     public int color;                
@@ -229,16 +232,17 @@ public class PacmanFantasma : MonoBehaviour
 
     void Pintar()
     {
-        // gestos: 0/1 = normal, 4/5 = persiguiendo (enfadado), 2/3 = sorprendido (encerrado, atrapado o huyendo)
-        int gesto = 4;                                  // vagando: ojos entrecerrados
-        if (modo == VAGA && persiguiendo) gesto = 0;    // te ha visto: enfadado
-        if (modo != VAGA) gesto = 2;                    // sorprendido
-        int cola = (int)(Time.time * 4) % 2;      // mueve la cola 4 veces por segundo
+        int gesto = ENTRECERRADO;                              // vagando
+        if (modo == VAGA && persiguiendo) gesto = ENFADADO;    // te ha visto
+        if (modo != VAGA) gesto = SORPRENDIDO;                 // encerrado, atrapado o huyendo
+        int cola = (int)(Time.time * 4) % 2;                   // mueve la cola 4 veces por segundo
         dibujo.sprite = juego.DameSprite(colorMostrado, gesto + cola);
         Color c = Color.white;
-        if (modo == ENCERRADO) c = c * 0.45f;     
+        if (modo == ENCERRADO) c = c * 0.45f;
         c.a = 1;
         if (modo == SE_VA) c.a = 1 - tiempo / 2.5f;
         dibujo.color = c;
     }
+
+
 }

@@ -119,7 +119,7 @@ public class PacmanJuego : MonoBehaviour
         ganado = true;
         if (recompensa != null) recompensa.EntregarRecompensa();   // la llave va al inventario
         panelFinal.SetActive(true);
-        Time.timeScale = 0;
+        Time.timeScale = 0; 
     }
 
     // vuelve a la sala de los 80
