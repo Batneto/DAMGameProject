@@ -838,27 +838,9 @@ MonoBehaviour:
   - {r: 0.86, g: 0.2, b: 0.27, a: 1}
   - {r: 0.55, g: 0.27, b: 0.82, a: 1}
   - {r: 0.18, g: 0.8, b: 0.45, a: 1}
-  spritesRojo:
-  - {fileID: 8320025121885212575, guid: f3f62191caf134d4b952c45e1b638a4e, type: 3}
-  - {fileID: -5902410671378375260, guid: f3f62191caf134d4b952c45e1b638a4e, type: 3}
-  - {fileID: -5301574988013399679, guid: f3f62191caf134d4b952c45e1b638a4e, type: 3}
-  - {fileID: -7327085589296858277, guid: f3f62191caf134d4b952c45e1b638a4e, type: 3}
-  - {fileID: -7488680088342089562, guid: f3f62191caf134d4b952c45e1b638a4e, type: 3}
-  - {fileID: -7587140258141550824, guid: f3f62191caf134d4b952c45e1b638a4e, type: 3}
-  spritesMorado:
-  - {fileID: 9132902311495590693, guid: 04432cc5fe7f78949953b8f48e317608, type: 3}
-  - {fileID: -5485321992218922508, guid: 04432cc5fe7f78949953b8f48e317608, type: 3}
-  - {fileID: -27332928410881320, guid: 04432cc5fe7f78949953b8f48e317608, type: 3}
-  - {fileID: 4806761792991434919, guid: 04432cc5fe7f78949953b8f48e317608, type: 3}
-  - {fileID: -7040396792726571911, guid: 04432cc5fe7f78949953b8f48e317608, type: 3}
-  - {fileID: 5060356205970581665, guid: 04432cc5fe7f78949953b8f48e317608, type: 3}
-  spritesVerde:
-  - {fileID: 6047062998020310423, guid: 618fdf365d9e2574f88917a67a5dd1a9, type: 3}
-  - {fileID: -548784668253678804, guid: 618fdf365d9e2574f88917a67a5dd1a9, type: 3}
-  - {fileID: 5832762620834074491, guid: 618fdf365d9e2574f88917a67a5dd1a9, type: 3}
-  - {fileID: -6561228243207086573, guid: 618fdf365d9e2574f88917a67a5dd1a9, type: 3}
-  - {fileID: 9161977135024222472, guid: 618fdf365d9e2574f88917a67a5dd1a9, type: 3}
-  - {fileID: -3060604951699158601, guid: 618fdf365d9e2574f88917a67a5dd1a9, type: 3}
+  spritesRojo: []
+  spritesMorado: []
+  spritesVerde: []
   jugador: {fileID: 2537}
   fantasmas:
   - {fileID: 2543}
@@ -1609,7 +1591,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 27, y: 5, z: 0}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
+  m_LocalScale: {x: 0.06, y: 0.06, z: 0.06}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1014}
@@ -1865,7 +1847,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.06, y: 0.06, z: 0.06}
+  m_LocalScale: {x: 0.17, y: 0.06, z: 0.06}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2569}
@@ -2221,9 +2203,7 @@ MonoBehaviour:
   juego: {fileID: 2531}
   puertaIzq: {fileID: 2574}
   puertaDer: {fileID: 2578}
-  botones:
-  - {fileID: 5003743}
-  - {fileID: 5003747}
+  botones: []
   botonApagado: {fileID: 1283667507198311472, guid: 353c77de5fa99614d874748f35b38083, type: 3}
   botonEncendido: {fileID: 6704345199947568083, guid: 353c77de5fa99614d874748f35b38083, type: 3}
   puertaAbierta: {fileID: 0}
@@ -2343,7 +2323,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.06, y: 0.06, z: 0.06}
+  m_LocalScale: {x: 0.17, y: 0.06, z: 0.06}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2588}
@@ -2699,10 +2679,7 @@ MonoBehaviour:
   juego: {fileID: 2531}
   puertaIzq: {fileID: 2593}
   puertaDer: {fileID: 2597}
-  botones:
-  - {fileID: 5003751}
-  - {fileID: 5003755}
-  - {fileID: 5003759}
+  botones: []
   botonApagado: {fileID: -2313800740863393200, guid: 353c77de5fa99614d874748f35b38083, type: 3}
   botonEncendido: {fileID: 6980358693319295402, guid: 353c77de5fa99614d874748f35b38083, type: 3}
   puertaAbierta: {fileID: 0}
@@ -2822,7 +2799,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.04, y: 0, z: 0}
-  m_LocalScale: {x: 0.2, y: 0.06, z: 0.06}
+  m_LocalScale: {x: 0.17, y: 0.06, z: 0.06}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2607}
@@ -3178,10 +3155,7 @@ MonoBehaviour:
   juego: {fileID: 2531}
   puertaIzq: {fileID: 2612}
   puertaDer: {fileID: 2616}
-  botones:
-  - {fileID: 5003763}
-  - {fileID: 5003767}
-  - {fileID: 5003771}
+  botones: []
   botonApagado: {fileID: 3926075118861805366, guid: 353c77de5fa99614d874748f35b38083, type: 3}
   botonEncendido: {fileID: -7004247576061395343, guid: 353c77de5fa99614d874748f35b38083, type: 3}
   puertaAbierta: {fileID: 0}
@@ -39429,8 +39403,8 @@ Transform:
   m_GameObject: {fileID: 5002033}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 14, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0.02, y: 14.02, z: 0}
+  m_LocalScale: {x: 1.0571, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1008}
@@ -70055,7 +70029,7 @@ Transform:
   m_GameObject: {fileID: 5003745}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.44, y: -13.05, z: -0.5}
+  m_LocalPosition: {x: -5.97, y: -13.02, z: -0.5}
   m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -70951,6 +70925,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 0
+  m_RequiresOpaqueTextureOption: 0
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
