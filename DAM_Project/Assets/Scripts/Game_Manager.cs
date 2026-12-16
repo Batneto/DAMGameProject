@@ -12,6 +12,8 @@ public class GameManager : MonoBehaviour
 
     private bool estaPausado = false;
 
+    private bool vitrinaAbierta = false;
+
     private List<string> minijuegosCompletados = new List<string>();
     private List<string> recompensasRecogidas = new List<string>();
 
@@ -109,6 +111,17 @@ public class GameManager : MonoBehaviour
         return recompensasRecogidas.Contains(idRecompensa);
     }
 
+    public void RegistrarVitrinaAbierta()
+    {
+        vitrinaAbierta = true;
+        Debug.Log("Vitrina abierta.");
+    }
+
+    public bool VitrinaAbierta()
+    {
+        return vitrinaAbierta;
+    }
+
     public void GuardarPartida()
     {
         SCR_GEN_CambiarEscena navegador =
@@ -132,6 +145,7 @@ public class GameManager : MonoBehaviour
 
         datos.escena = SceneManager.GetActiveScene().name;
         datos.indiceCamara = navegador.IndiceActual;
+        datos.vitrinaAbierta = vitrinaAbierta;
         datos.objetos = inventario.ObtenerObjetos();
         datos.minijuegosCompletados = new List<string>(minijuegosCompletados);
         datos.recompensasRecogidas = new List<string>(recompensasRecogidas);
@@ -164,6 +178,8 @@ public class GameManager : MonoBehaviour
     private IEnumerator CargarPartida(DatosPartida datos)
     {
         
+        vitrinaAbierta = datos.vitrinaAbierta;
+
         minijuegosCompletados = datos.minijuegosCompletados ?? new List<string>();
         recompensasRecogidas = datos.recompensasRecogidas ?? new List<string>();
 
@@ -198,6 +214,8 @@ public class GameManager : MonoBehaviour
     public void NuevaPartida()
     {
         Time.timeScale = 1;
+
+        vitrinaAbierta = false;
 
         minijuegosCompletados.Clear();
         recompensasRecogidas.Clear();
