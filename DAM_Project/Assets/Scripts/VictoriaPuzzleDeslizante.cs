@@ -10,6 +10,7 @@ public class VictoriaPuzzleDeslizante : MonoBehaviour
     public RotarPiezaFantasma piezaFantasmaB;
     bool victoriaPuzzleDeslizante = false;
     public GameObject imagenPuzzleCompleto;
+    public GameObject pantallaVictoria;
 
 
     void Awake() //Guardar las posiciones originales/correctas de las piezas antes de que se mezclen las piezas del tablero
@@ -22,11 +23,26 @@ public class VictoriaPuzzleDeslizante : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
     void Update()
     {
-        ComprobarVictoria(); //Comprobar si el jugador ha resuelto el puzle correctamente
+        if (victoriaPuzzleDeslizante)
+        {
+            if (Input.GetKeyDown(KeyCode.Return))
+            {
+                VolverRecreativa();
+            }
 
+            return;
+        }
+
+        if (Input.GetKey(KeyCode.LeftShift) && Input.GetKeyDown(KeyCode.G))
+        {
+            Ganar();
+        }
+        else
+        {
+            ComprobarVictoria();
+        }
     }
 
     //Metodo que permite comprobar que las piezas estan colocadas en la posicion correcta, que las piezas del fantasma se vuelven originales ya que se han colocado correctamente entre ellas
@@ -45,35 +61,40 @@ public class VictoriaPuzzleDeslizante : MonoBehaviour
             }
         }
 
-        //comprobar la condicion de victoria comentada anteriormente pero traducida a comprobaciones:
-        if (piezasBienColocadas == true && piezaIntrusa.activeSelf == false && piezaFantasmaB.fantasmaCorrecto == true && victoriaPuzzleDeslizante == false)
+        if (piezasBienColocadas == true && piezaIntrusa.activeSelf == false &&
+    piezaFantasmaB.fantasmaCorrecto == true && victoriaPuzzleDeslizante == false)
         {
-            victoriaPuzzleDeslizante = true; //el jugador ha completado el puzzle correctamente
-            
-            if (GameManager.Instance != null)
-            {
-                GameManager.Instance.RegistrarMinijuegoCompletado("PuzzlePiezasDeslizante");
-            }
-
-            for (int i = 0; i < piezas.Length; i++) //Una vez el jugador ha completado el puzzle se hace el bucle para ir recorriendo cada una de las piezas del puzzle
-            {
-                MoverPieza movimiento = piezas[i].GetComponent<MoverPieza>(); //se obtiene el script del movimiento de cada pieza
-
-                if (movimiento != null)
-                {
-                    movimiento.enabled = false; //desactivar su movimiento para que una vez completado el puzzle el jugador no pueda moverlas mas
-                }
-            }
-
-            piezaFantasmaB.enabled = false; //desactiva el script de la pieza del fantasma 
-
-            imagenPuzzleCompleto.SetActive(true); //se activa la imagen completa del puzzle que aparecera durante cinco segundos despues completar el puzle 
-            Invoke("VolverRecreativa", 5f);
-
-            Debug.Log("Todas las piezas estan colocadas correctamente");
-            Debug.Log("¡Puzzle Completado!");
-
+            Ganar();
         }
+    }
+
+    void Ganar()
+    {
+        if (victoriaPuzzleDeslizante) return;
+
+        victoriaPuzzleDeslizante = true;
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.RegistrarMinijuegoCompletado("PuzzlePiezasDeslizante");
+        }
+
+        for (int i = 0; i < piezas.Length; i++)
+        {
+            MoverPieza movimiento = piezas[i].GetComponent<MoverPieza>();
+
+            if (movimiento != null)
+            {
+                movimiento.enabled = false;
+            }
+        }
+
+        piezaFantasmaB.enabled = false;
+
+        imagenPuzzleCompleto.SetActive(true);
+        pantallaVictoria.SetActive(true);
+
+        Debug.Log("¡Puzzle Completado!");
     }
 
     void VolverRecreativa() //cuando el puzzle se ha completado correctamente y han pasado los 5s el jugador vuelve a la escena de la recreativa (por programar)

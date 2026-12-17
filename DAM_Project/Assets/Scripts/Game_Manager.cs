@@ -12,6 +12,8 @@ public class GameManager : MonoBehaviour
 
     private bool estaPausado = false;
 
+    private bool inventarioOcultoPorZoom = false;
+
     private bool vitrinaAbierta = false;
 
     private bool oficinaAbierta = false;
@@ -60,9 +62,17 @@ public class GameManager : MonoBehaviour
                 escena.name != "SCN_MG80" &&
                 escena.name != "SCN_MG90" &&
                 escena.name != "PuzzlePiezasDeslizante" &&
-                !estaPausado
+                !estaPausado &&
+                !inventarioOcultoPorZoom
             );
         }
+    }
+
+    public void OcultarInventarioPorZoom(bool ocultar)
+    {
+        inventarioOcultoPorZoom = ocultar;
+
+        ControlarInventario(SceneManager.GetActiveScene(), LoadSceneMode.Single);
     }
 
     private void Update()

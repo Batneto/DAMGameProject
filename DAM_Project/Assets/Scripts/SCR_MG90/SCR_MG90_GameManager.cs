@@ -13,6 +13,7 @@ public class SCR_MG90_GameManager : MonoBehaviour
 
     private bool palancaA_estado0 = true;
     private bool palancaB_estado0 = true;
+    private bool ganado = false;
 
     private void Awake()
     {
@@ -50,31 +51,63 @@ public class SCR_MG90_GameManager : MonoBehaviour
                 }
                 palancaB_estado0 = !palancaB_estado0;
                 break;
-            
-            case"C":  //palanca final, cierra todo el agua
-                RioCompleto.SetActive(false);
-                RioA_0.SetActive(false);
-                RioA_1.SetActive(false);
-                RioB_0.SetActive(false);
-                RioB_1.SetActive(false);
-                PanelVictoria.SetActive(true);
-                Time.timeScale = 0f;
-                StartCoroutine(CambiarEscena());
+
+            case "C":
+                Ganar();
                 break;
         }
     }
 
+    public void Ganar()
+    {
+        if (ganado) return;
+
+        ganado = true;
+
+        RioCompleto.SetActive(false);
+        RioA_0.SetActive(false);
+        RioA_1.SetActive(false);
+        RioB_0.SetActive(false);
+        RioB_1.SetActive(false);
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.RegistrarMinijuegoCompletado("MG90");
+        }
+
+        PanelVictoria.SetActive(true);
+        Time.timeScale = 0f;
+    }
+
     private void Update()
     {
+        if (ganado)
+        {
+            if (Input.GetKeyDown(KeyCode.Return))
+            {
+                CambiarEscena();
+            }
+            return;
+        }
+
+        // Atajo de pruebas
+        if (Input.GetKey(KeyCode.LeftShift) && Input.GetKeyDown(KeyCode.G))
+        {
+            Ganar();
+            return;
+        }
+
         if (Input.GetKeyDown(KeyCode.R))
         {
-            UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
+            UnityEngine.SceneManagement.SceneManager.LoadScene(
+                UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
         }
     }
 
-    private System.Collections.IEnumerator CambiarEscena()
+    private void CambiarEscena()
     {
-        yield return new WaitForSecondsRealtime(3f);
+        Time.timeScale = 1f;
+
         UnityEngine.SceneManagement.SceneManager.LoadScene("SCN_S90");
     }
 
