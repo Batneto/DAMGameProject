@@ -1353,6 +1353,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SCR_GEN_Vitrina
   mascara: {fileID: 1379519905}
   imagenMascara: {fileID: 21300000, guid: 049ce3bdae78ed142b12e9352894574b, type: 3}
+  imagenVitrina: {fileID: 1306698971}
+  vitrinaCerrada: {fileID: 3282805840245022974, guid: a69655c6a5db4a94eb205c820e8fcea3, type: 3}
+  vitrinaAbierta: {fileID: -4151909504624384597, guid: 7ae473d3a216bd345b7b10cdf6b718a5, type: 3}
 --- !u!1 &1333662463
 GameObject:
   m_ObjectHideFlags: 0

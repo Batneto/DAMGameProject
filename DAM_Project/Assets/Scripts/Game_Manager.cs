@@ -14,6 +14,8 @@ public class GameManager : MonoBehaviour
 
     private bool vitrinaAbierta = false;
 
+    private bool oficinaAbierta = false;
+
     private List<string> minijuegosCompletados = new List<string>();
     private List<string> recompensasRecogidas = new List<string>();
 
@@ -122,6 +124,17 @@ public class GameManager : MonoBehaviour
         return vitrinaAbierta;
     }
 
+    public void RegistrarOficinaAbierta()
+    {
+        oficinaAbierta = true;
+        Debug.Log("Oficina abierta.");
+    }
+
+    public bool OficinaAbierta()
+    {
+        return oficinaAbierta;
+    }
+
     public void GuardarPartida()
     {
         SCR_GEN_CambiarEscena navegador =
@@ -146,6 +159,7 @@ public class GameManager : MonoBehaviour
         datos.escena = SceneManager.GetActiveScene().name;
         datos.indiceCamara = navegador.IndiceActual;
         datos.vitrinaAbierta = vitrinaAbierta;
+        datos.oficinaAbierta = oficinaAbierta;
         datos.objetos = inventario.ObtenerObjetos();
         datos.minijuegosCompletados = new List<string>(minijuegosCompletados);
         datos.recompensasRecogidas = new List<string>(recompensasRecogidas);
@@ -179,6 +193,8 @@ public class GameManager : MonoBehaviour
     {
         
         vitrinaAbierta = datos.vitrinaAbierta;
+        oficinaAbierta = datos.oficinaAbierta;
+
 
         minijuegosCompletados = datos.minijuegosCompletados ?? new List<string>();
         recompensasRecogidas = datos.recompensasRecogidas ?? new List<string>();
@@ -216,6 +232,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1;
 
         vitrinaAbierta = false;
+        oficinaAbierta = false;
 
         minijuegosCompletados.Clear();
         recompensasRecogidas.Clear();

@@ -1,16 +1,29 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class SCR_GEN_Vitrina : MonoBehaviour
 {
 
     [SerializeField] private GameObject mascara;
     [SerializeField] private Sprite imagenMascara;
-    
+    [SerializeField] private Image imagenVitrina;
+    [SerializeField] private Sprite vitrinaCerrada;
+    [SerializeField] private Sprite vitrinaAbierta;
+
 
     private void OnEnable()
     {
         if (GameManager.Instance != null)
         {
+            if (GameManager.Instance.VitrinaAbierta())
+            {
+                imagenVitrina.sprite = vitrinaAbierta;
+            }
+            else
+            {
+                imagenVitrina.sprite = vitrinaCerrada;
+            }
+
             mascara.SetActive(GameManager.Instance.VitrinaAbierta() &&
                 !GameManager.Instance.RecompensaRecogida("mascara"));
         }
@@ -31,7 +44,7 @@ public class SCR_GEN_Vitrina : MonoBehaviour
 
                 SCR_GEN_Inventario.Instance.usarObjetoSeleccionado();
                 GameManager.Instance.RegistrarVitrinaAbierta();
-
+                imagenVitrina.sprite = vitrinaAbierta;
                 mascara.SetActive(true);
             }
             else

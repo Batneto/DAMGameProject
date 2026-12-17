@@ -1381,6 +1381,7 @@ GameObject:
   - component: {fileID: 1386229277}
   - component: {fileID: 1386229276}
   - component: {fileID: 1386229279}
+  - component: {fileID: 1386229280}
   m_Layer: 5
   m_Name: PuertaOfi
   m_TagString: Untagged
@@ -1451,9 +1452,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1386229279}
-        m_TargetAssemblyTypeName: SCR_GEN_ClickPuerta, Assembly-CSharp
-        m_MethodName: clickPuerta
+      - m_Target: {fileID: 1386229280}
+        m_TargetAssemblyTypeName: SCR_GEN_PuertaOficina, Assembly-CSharp
+        m_MethodName: clickOficina
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1517,6 +1518,19 @@ MonoBehaviour:
   guardarPlano: {fileID: 11400000, guid: 62c7f709064f47342973adb4222e38b7, type: 2}
   guardar: 1
   idPlano: 3
+--- !u!114 &1386229280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1386229274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fec293b0a69216040be850db45d3582a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SCR_GEN_PuertaOficina
+  puerta: {fileID: 1386229279}
 --- !u!1 &1460952139
 GameObject:
   m_ObjectHideFlags: 0

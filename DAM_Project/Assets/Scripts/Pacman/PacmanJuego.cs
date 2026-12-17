@@ -113,13 +113,25 @@ public class PacmanJuego : MonoBehaviour
         }
     }
 
-    
+
     public void Ganar()
     {
+        if (ganado) return;
+
         ganado = true;
-        if (recompensa != null) recompensa.EntregarRecompensa();   // la llave va al inventario
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.RegistrarMinijuegoCompletado("MG80");
+        }
+
+        if (recompensa != null)
+        {
+            recompensa.EntregarRecompensa();
+        }
+
         panelFinal.SetActive(true);
-        Time.timeScale = 0; 
+        Time.timeScale = 0;
     }
 
     // vuelve a la sala de los 80
