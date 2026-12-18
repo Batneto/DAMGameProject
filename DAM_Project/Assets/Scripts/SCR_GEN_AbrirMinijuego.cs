@@ -4,15 +4,26 @@ using UnityEngine.SceneManagement;
 public class SCR_GEN_AbrirMinijuego : MonoBehaviour
 {
     [SerializeField] private string minijuego;
+    [SerializeField] private string idMinijuego;
     [SerializeField] private GameObject pantallaOscura;
 
+
+    private string ObtenerIdMinijuego()
+    {
+        if (string.IsNullOrEmpty(idMinijuego))
+        {
+            return minijuego;
+        }
+
+        return idMinijuego;
+    }
 
     private void OnEnable()
     {
         if (GameManager.Instance != null && pantallaOscura != null)
         {
             pantallaOscura.SetActive(
-                GameManager.Instance.MinijuegoCompletado(minijuego)
+                GameManager.Instance.MinijuegoCompletado(ObtenerIdMinijuego())
             );
         }
     }
@@ -27,7 +38,7 @@ public class SCR_GEN_AbrirMinijuego : MonoBehaviour
 
         if (GameManager.Instance != null)
         {
-            if (GameManager.Instance.MinijuegoCompletado(minijuego))
+            if (GameManager.Instance.MinijuegoCompletado(ObtenerIdMinijuego()))
             {
                 if (pantallaOscura != null)
                 {

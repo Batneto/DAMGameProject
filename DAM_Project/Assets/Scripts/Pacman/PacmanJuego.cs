@@ -40,14 +40,24 @@ public class PacmanJuego : MonoBehaviour
 
     void Update()
     {
-        // por si falla el boton: ESPACIO tambien empieza
+        if (ganado)
+        {
+            if (Input.GetKeyDown(KeyCode.Return))
+            {
+                Volver();
+            }
+
+            return;
+        }
+
+        // Empezar el minijuego pulsando espacio
         if (panelInicio.activeSelf && Input.GetKeyDown(KeyCode.Space))
         {
             Empezar();
         }
 
-        // TRUCO DE PRUEBAS: con la P te pasas el juego (borra estas 4 lineas al terminar)
-        if (Input.GetKeyDown(KeyCode.P) && !ganado)
+        // Atajo de pruebas
+        if (Input.GetKey(KeyCode.LeftShift) && Input.GetKeyDown(KeyCode.G))
         {
             Ganar();
         }
@@ -119,6 +129,7 @@ public class PacmanJuego : MonoBehaviour
         if (ganado) return;
 
         ganado = true;
+        panelInicio.SetActive(false);
 
         if (GameManager.Instance != null)
         {

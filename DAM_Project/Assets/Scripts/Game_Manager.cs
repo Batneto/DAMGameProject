@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using System.Collections;
 
 public class GameManager : MonoBehaviour
@@ -10,7 +11,27 @@ public class GameManager : MonoBehaviour
     public GameObject canvasPausa;
     public GameObject canvasInventario;
 
+    [Header("Botones del menú de pausa")]
+    public Button botonSalirMinijuego;
+    public Button botonVolverMenu;
+
+    // Cada minijuego y la sala a la que se vuelve al salir de él
+    private static readonly Dictionary<string, string> salaDeMinijuego = new Dictionary<string, string>
+    {
+        { "SCN_MG77", "SCN_SWC" },
+        { "SCN_MG80", "SCN_S80" },
+        { "SCN_MG90", "SCN_S90" },
+        { "PuzzlePiezasDeslizante", "SCN_S00" }
+    };
+
+    private bool EsMinijuego(string nombreEscena)
+    {
+        return salaDeMinijuego.ContainsKey(nombreEscena);
+    }
+
     private bool estaPausado = false;
+
+    private bool inventarioOcultoPorZoom = false;
 
     private bool vitrinaAbierta = false;
 
@@ -31,6 +52,8 @@ public class GameManager : MonoBehaviour
             Debug.Log("GAME MANAGER: Persistente creado");
 
             canvasPausa.SetActive(false);
+
+            BuscarBotonesPausa();
         }
         else
         {
@@ -41,14 +64,20 @@ public class GameManager : MonoBehaviour
 
     private void Start()
             {
-                SceneManager.sceneLoaded += ControlarInventario;
-                ControlarInventario(SceneManager.GetActiveScene(), LoadSceneMode.Single);
+                SceneManager.sceneLoaded += AlCargarEscena;
+                AlCargarEscena(SceneManager.GetActiveScene(), LoadSceneMode.Single);
             }
 
             private void OnDestroy()
             {
-                SceneManager.sceneLoaded -= ControlarInventario;
+                SceneManager.sceneLoaded -= AlCargarEscena;
             }
+
+    private void AlCargarEscena(Scene escena, LoadSceneMode modo)
+    {
+        ControlarInventario(escena, modo);
+        ActualizarBotonesPausa();
+    }
 
     private void ControlarInventario(Scene escena, LoadSceneMode modo)
     {
@@ -56,13 +85,19 @@ public class GameManager : MonoBehaviour
         {
             canvasInventario.SetActive(
                 escena.name != "SCN_Menu" &&
-                escena.name != "SCN_MG77" &&
-                escena.name != "SCN_MG80" &&
-                escena.name != "SCN_MG90" &&
-                escena.name != "PuzzlePiezasDeslizante" &&
-                !estaPausado
+                escena.name != "SCN_SFIN" &&
+                !EsMinijuego(escena.name) &&
+                !estaPausado &&
+                !inventarioOcultoPorZoom
             );
         }
+    }
+
+    public void OcultarInventarioPorZoom(bool ocultar)
+    {
+        inventarioOcultoPorZoom = ocultar;
+
+        ControlarInventario(SceneManager.GetActiveScene(), LoadSceneMode.Single);
     }
 
     private void Update()
@@ -81,7 +116,78 @@ public class GameManager : MonoBehaviour
 
         Time.timeScale = estaPausado ? 0 : 1;
 
+        ActualizarBotonesPausa();
         ControlarInventario(SceneManager.GetActiveScene(), LoadSceneMode.Single);
+    }
+
+    // Muestra "Salir del minijuego" solo dentro de un minijuego
+    // y "Volver al menú principal" solo en las salas del juego.
+    private void ActualizarBotonesPausa()
+    {
+        BuscarBotonesPausa();
+
+        string escena = SceneManager.GetActiveScene().name;
+        bool enMinijuego = EsMinijuego(escena);
+
+        if (botonSalirMinijuego != null)
+            botonSalirMinijuego.gameObject.SetActive(enMinijuego);
+
+        if (botonVolverMenu != null)
+            botonVolverMenu.gameObject.SetActive(!enMinijuego && escena != "SCN_Menu");
+
+        Debug.Log("GAME MANAGER: escena " + escena + " | minijuego = " + enMinijuego);
+    }
+
+    // Si los campos del Inspector están vacíos, busca los botones por nombre dentro del canvas de pausa
+    private void BuscarBotonesPausa()
+    {
+        if (canvasPausa == null) return;
+
+        foreach (Button b in canvasPausa.GetComponentsInChildren<Button>(true))
+        {
+            if (botonSalirMinijuego == null && b.name == "Btn_SalirMinijuego") botonSalirMinijuego = b;
+            if (botonVolverMenu == null && b.name == "Btn_VolverMenu") botonVolverMenu = b;
+        }
+
+        if (botonSalirMinijuego == null)
+            Debug.LogWarning("GAME MANAGER: falta asignar botonSalirMinijuego");
+        if (botonVolverMenu == null)
+            Debug.LogWarning("GAME MANAGER: falta asignar botonVolverMenu");
+    }
+
+    private void ReanudarJuego()
+    {
+        estaPausado = false;
+        canvasPausa.SetActive(false);
+        Time.timeScale = 1;
+    }
+
+    // Sale del minijuego sin ganarlo: no se registra como completado.
+    public void SalirDelMinijuego()
+    {
+        string escena = SceneManager.GetActiveScene().name;
+
+        if (!salaDeMinijuego.TryGetValue(escena, out string sala))
+        {
+            return;
+        }
+
+        ReanudarJuego();
+        SceneManager.LoadScene(sala);
+    }
+
+    // Vuelve al menú principal. Se destruye este GameManager (y el inventario que
+    // cuelga de él) para que el de SCN_Menu se cree de nuevo y sus botones sigan
+    // funcionando. Lo que no se haya guardado se pierde.
+    public void VolverAlMenuPrincipal()
+    {
+        ReanudarJuego();
+
+        SCR_GEN_Inventario.Instance = null;
+        Instance = null;
+        Destroy(gameObject);
+
+        SceneManager.LoadScene("SCN_Menu");
     }
 
     public void RegistrarMinijuegoCompletado(string idMinijuego)
