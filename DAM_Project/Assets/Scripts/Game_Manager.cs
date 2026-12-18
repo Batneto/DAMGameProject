@@ -85,6 +85,7 @@ public class GameManager : MonoBehaviour
         {
             canvasInventario.SetActive(
                 escena.name != "SCN_Menu" &&
+                escena.name != "SCN_SFIN" &&
                 !EsMinijuego(escena.name) &&
                 !estaPausado &&
                 !inventarioOcultoPorZoom
